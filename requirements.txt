@@ -1,3 +1,12 @@
 pandas
 datasets<3.0.0
-tabulate 
+tabulate
+pyyaml
+matplotlib
+seaborn
+tqdm
+requests
+jupyter
+ipykernel
+nbformat
+nbconvert

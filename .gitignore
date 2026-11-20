@@ -1,1 +1,47 @@
+# Dữ liệu (không đẩy lên GitHub theo quy định môn học)
 data/
+
+# Trọng số mô hình & checkpoints (giữ thư mục bằng .gitkeep)
+outputs/checkpoints/*
+!outputs/checkpoints/.gitkeep
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.safetensors
+*.h5
+*.vec
+*.model
+*.jar
+
+# Log thực nghiệm
+wandb/
+runs/
+mlruns/
+*.log
+
+# Python / Môi trường ảo / Notebook
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+.ipynb_checkpoints/
+
+# Hệ điều hành & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# File tạm biên dịch LaTeX (báo cáo ACL)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
