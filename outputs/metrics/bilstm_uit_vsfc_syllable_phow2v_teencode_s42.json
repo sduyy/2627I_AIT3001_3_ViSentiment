@@ -1,0 +1,21 @@
+{
+  "model": "bilstm",
+  "dataset": "uit_vsfc",
+  "segmentation": "syllable",
+  "variant": "phow2v_teencode",
+  "eval_split": "test_teencode",
+  "seed": 42,
+  "best_epoch": 6,
+  "val_macro_f1": 0.824643,
+  "vocab_size": 2511,
+  "vocab_coverage_pct": 86.69,
+  "accuracy": 0.902716,
+  "macro_f1": 0.77028,
+  "f1_per_class": {
+    "negative": 0.920657,
+    "neutral": 0.466667,
+    "positive": 0.923518
+  },
+  "train_time_sec": 53.058,
+  "wandb_run_url": "wandb\\offline-run-20261123_155308-k6c7uy8p\\files"
+}

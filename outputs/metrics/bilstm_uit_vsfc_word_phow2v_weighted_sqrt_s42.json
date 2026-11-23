@@ -1,0 +1,21 @@
+{
+  "model": "bilstm",
+  "dataset": "uit_vsfc",
+  "segmentation": "word",
+  "variant": "phow2v_weighted_sqrt",
+  "eval_split": "test",
+  "seed": 42,
+  "best_epoch": 6,
+  "val_macro_f1": 0.792982,
+  "vocab_size": 3657,
+  "vocab_coverage_pct": 91.27,
+  "accuracy": 0.898294,
+  "macro_f1": 0.770088,
+  "f1_per_class": {
+    "negative": 0.92007,
+    "neutral": 0.464706,
+    "positive": 0.925488
+  },
+  "train_time_sec": 48.765,
+  "wandb_run_url": "wandb\\offline-run-20261123_114119-miq7nft3\\files"
+}

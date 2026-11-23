@@ -1,0 +1,38 @@
+project: "visentiment"
+seed: 42
+
+data:
+  dataset: "uit_vsfc"
+  processed_dir: "data/processed/uit_vsfc"
+  max_len: 64
+  min_freq: 1
+
+embeddings:
+  syllable_path: "data/embeddings/word2vec_vi_syllables_300dims.txt"
+  word_path: "data/embeddings/word2vec_vi_words_300dims.txt"
+  embed_dim: 300
+  freeze: false
+
+model:
+  hidden_dim: 128
+  num_layers: 2
+  dropout: 0.3
+  pooling: "last"
+
+training:
+  batch_size: 64
+  epochs: 20
+  lr: 0.001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  patience: 5
+  class_weight_mode: "sqrt"
+
+wandb:
+  mode: "offline"
+
+outputs:
+  checkpoints_dir: "outputs/checkpoints"
+  predictions_dir: "outputs/predictions"
+  metrics_dir: "outputs/metrics"
+  figures_dir: "outputs/figures"
