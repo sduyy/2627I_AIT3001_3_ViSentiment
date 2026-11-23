@@ -6,7 +6,11 @@ matplotlib
 seaborn
 tqdm
 requests
+gdown
 jupyter
 ipykernel
 nbformat
 nbconvert
+scikit-learn
+torch
+wandb

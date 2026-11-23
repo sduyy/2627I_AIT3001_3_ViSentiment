@@ -1,0 +1,20 @@
+{
+  "model": "tfidf_lr",
+  "dataset": "uit_vsfc",
+  "segmentation": "syllable",
+  "variant": "baseline",
+  "eval_split": "test",
+  "seed": 42,
+  "best_C": 10.0,
+  "class_weight": "none",
+  "vocab_size": 13359,
+  "accuracy": 0.897031,
+  "macro_f1": 0.717131,
+  "f1_per_class": {
+    "negative": 0.914266,
+    "neutral": 0.315315,
+    "positive": 0.921811
+  },
+  "train_time_sec": 2.453,
+  "wandb_run_url": "wandb\\offline-run-20261123_110231-e9xfrlu0\\files"
+}

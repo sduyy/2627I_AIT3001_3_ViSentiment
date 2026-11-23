@@ -1,0 +1,26 @@
+project: "visentiment"
+seed: 42
+
+data:
+  dataset: "uit_vsfc"
+  processed_dir: "data/processed/uit_vsfc"
+
+tfidf:
+  ngram_range: [1, 2]
+  min_df: 2
+  max_df: 0.95
+  max_features: 30000
+  sublinear_tf: true
+
+logreg:
+  solver: "lbfgs"
+  max_iter: 1000
+  C_grid: [0.5, 1.0, 2.0, 5.0, 10.0]
+
+wandb:
+  mode: "offline"
+
+outputs:
+  predictions_dir: "outputs/predictions"
+  metrics_dir: "outputs/metrics"
+  figures_dir: "outputs/figures"
