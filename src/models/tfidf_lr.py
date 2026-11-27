@@ -15,6 +15,7 @@ from tqdm import tqdm
 
 from src.evaluation.metrics import (
     compute_classification_metrics,
+    format_run_name,
     plot_confusion_matrix,
     save_metrics,
     save_predictions,
@@ -193,7 +194,7 @@ def main() -> None:
     variant = "balanced" if class_weight == "balanced" else "baseline"
     wandb_mode = args.wandb_mode or cfg.get("wandb", {}).get("mode", "offline")
 
-    run_name = f"tfidf_lr_{dataset_name}_{args.seg}_{variant}_s{seed}"
+    run_name = format_run_name("tfidf", dataset_name, args.seg, variant, seed=seed)
     logger = WandbLogger(
         project=cfg.get("project", "visentiment"),
         run_name=run_name,
@@ -280,7 +281,9 @@ def main() -> None:
             ("test_no_accent", "no_accent"),
         ]:
             var_df = load_split(processed_dir, f"{eval_split}_{args.seg}.csv")
-            var_run_name = f"tfidf_lr_{dataset_name}_{args.seg}_{variant}_{var_suffix}_s{seed}"
+            var_run_name = format_run_name(
+                "tfidf", dataset_name, args.seg, f"{variant}_{var_suffix}", seed=seed
+            )
             var_meta = {**meta, "variant": f"{variant}_{var_suffix}", "eval_split": eval_split}
             var_payload = evaluate_and_export(
                 best_model,

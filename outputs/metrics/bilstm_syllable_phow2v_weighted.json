@@ -2,7 +2,7 @@
   "model": "bilstm",
   "dataset": "uit_vsfc",
   "segmentation": "syllable",
-  "variant": "phow2v_weighted_sqrt",
+  "variant": "phow2v_weighted",
   "eval_split": "test",
   "seed": 42,
   "best_epoch": 11,
