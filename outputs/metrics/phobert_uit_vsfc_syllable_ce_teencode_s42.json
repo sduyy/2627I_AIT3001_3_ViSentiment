@@ -1,0 +1,25 @@
+{
+  "task": "sentiment",
+  "model": "phobert",
+  "pretrained_name": "vinai/phobert-base-v2",
+  "dataset": "uit_vsfc",
+  "segmentation": "syllable",
+  "variant": "ce_teencode",
+  "eval_split": "test_teencode",
+  "seed": 42,
+  "best_epoch": 2,
+  "val_macro_f1": 0.860101,
+  "loss_type": "ce",
+  "accuracy": 0.92988,
+  "macro_f1": 0.816373,
+  "f1_per_class": {
+    "negative": 0.947182,
+    "neutral": 0.552901,
+    "positive": 0.949037
+  },
+  "train_time_sec": 322.952,
+  "inference_time_sec": 5.339,
+  "ms_per_sample": 1.6863,
+  "device": "cuda",
+  "wandb_run_url": "wandb/offline-run-20261201_062232-de5jr77d/files"
+}

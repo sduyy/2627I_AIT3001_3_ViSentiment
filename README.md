@@ -117,5 +117,5 @@ bash scripts/reproduce_results.sh
 Kết quả đầu ra:
 - Bảng đối sánh Markdown & LaTeX (`booktabs`): `outputs/metrics/comparison_summary.md`, `outputs/metrics/comparison_summary.tex`
 - Danh sách mẫu lỗi & báo cáo lỗi định tính (sarcasm, teencode, không dấu, Neutral): `outputs/metrics/error_analysis_cases.csv`, `outputs/metrics/error_analysis_report.md`
-- Biểu đồ độ phân giải cao 300 DPI (bảng màu đồng nhất toàn báo cáo): `outputs/figures/acl_*.png`
+- Biểu đồ độ phân giải cao: `outputs/figures/acl_*.png`
 - Notebook trực quan hóa chi tiết: `notebooks/02_error_analysis.ipynb`

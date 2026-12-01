@@ -21,6 +21,7 @@ from src.preprocessing.teencode import load_teencode_dict
 
 _ELONGATED_RE = re.compile(r"([^\W\d_])\1{2,}", re.IGNORECASE)
 _TOKEN_RE = re.compile(r"[^\W_]+")
+_PUNCT_ONLY_RE = re.compile(r"^[\W_]+$", re.UNICODE)
 
 # Các tín hiệu khen ngợi bề mặt thường xuất hiện trong câu mỉa mai khi nhãn thật là Negative
 _POSITIVE_SURFACE_CUES = [
@@ -224,11 +225,52 @@ def analyze_errors(
     return err_df, stats
 
 
+def find_best_phobert_checkpoint(
+    metrics_dir: Path,
+    checkpoints_dir: Path,
+) -> Optional[Path]:
+    """Tự động chọn checkpoint PhoBERT (.pt) có Test Macro-F1 cao nhất trên tập test chuẩn."""
+    best_f1 = -1.0
+    best_ckpt: Optional[Path] = None
+
+    for json_path in sorted(metrics_dir.glob("phobert_*.json")):
+        with open(json_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if data.get("task") == "absa" or data.get("eval_split", "test") != "test":
+            continue
+        candidate = checkpoints_dir / f"{json_path.stem}.pt"
+        if not candidate.exists():
+            continue
+        f1_val = float(data.get("macro_f1", 0.0))
+        if f1_val > best_f1:
+            best_f1 = f1_val
+            best_ckpt = candidate
+
+    if best_ckpt is not None:
+        return best_ckpt
+
+    # Fallback: nếu chưa có JSON khớp tên, chọn theo val_macro_f1 lưu trong chính file checkpoint
+    if checkpoints_dir.exists():
+        import torch
+
+        best_val = -1.0
+        for ckpt_file in sorted(checkpoints_dir.glob("phobert_*.pt")):
+            if ckpt_file.name.startswith("absa_"):
+                continue
+            meta = torch.load(ckpt_file, map_location="cpu", weights_only=True)
+            val_f1 = float(meta.get("val_macro_f1", 0.0))
+            if val_f1 > best_val:
+                best_val = val_f1
+                best_ckpt = ckpt_file
+    return best_ckpt
+
+
 def _merge_bpe_attention(
     tokens: Sequence[str],
     weights: Sequence[float],
+    drop_punctuation: bool = True,
 ) -> Tuple[List[str], List[float]]:
-    """Gộp các subword BPE (kết thúc bằng '@@') của PhoBERT về từ đầy đủ để biểu đồ dễ đọc."""
+    """Gộp subword BPE ('@@') về từ hoàn chỉnh, lọc dấu câu thuần túy (attention sink) và chuẩn hóa lại."""
     merged_words: List[str] = []
     merged_scores: List[float] = []
 
@@ -243,14 +285,25 @@ def _merge_bpe_attention(
         else:
             buf_word += tok
             buf_score += float(w)
-            merged_words.append(buf_word.replace("_", " "))
+            merged_words.append(buf_word.replace("_", " ").strip())
             merged_scores.append(buf_score)
             buf_word = ""
             buf_score = 0.0
 
     if buf_word:
-        merged_words.append(buf_word.replace("_", " "))
+        merged_words.append(buf_word.replace("_", " ").strip())
         merged_scores.append(buf_score)
+
+    # Loại bỏ các token chỉ gồm dấu câu (., , ; ! ? ...) để tránh hiệu ứng attention sink làm loãng biểu đồ
+    if drop_punctuation:
+        filtered = [
+            (w, s)
+            for w, s in zip(merged_words, merged_scores)
+            if w and not _PUNCT_ONLY_RE.fullmatch(w)
+        ]
+        if filtered:
+            merged_words = [w for w, _ in filtered]
+            merged_scores = [s for _, s in filtered]
 
     total = sum(merged_scores)
     if total > 0:
@@ -284,8 +337,12 @@ def extract_phobert_attention(
         pooling=pooling,
         attn_implementation="eager",
     ).to(device)
-    model.load_state_dict(ckpt["model_state_dict"])
+    model.load_state_dict(ckpt["model_state_dict"], strict=True)
     model.eval()
+    print(
+        f"Đã nạp checkpoint PhoBERT cho Attention Map: {ckpt_path.name} "
+        f"(epoch={ckpt.get('epoch', '?')}, val_macro_f1={ckpt.get('val_macro_f1', 0.0)*100:.2f}%)"
+    )
 
     results: List[Dict[str, Any]] = []
     with torch.no_grad():
@@ -421,6 +478,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--metrics-dir", type=Path, default=Path("outputs/metrics"))
     parser.add_argument("--predictions-dir", type=Path, default=Path("outputs/predictions"))
     parser.add_argument("--figures-dir", type=Path, default=Path("outputs/figures"))
+    parser.add_argument("--checkpoints-dir", type=Path, default=Path("outputs/checkpoints"))
     parser.add_argument("--teencode-dict", type=Path, default=Path("resources/teencode_dict.json"))
     parser.add_argument("--tfidf-pred", type=Path, default=None)
     parser.add_argument("--bilstm-pred", type=Path, default=None)
@@ -496,8 +554,11 @@ def main() -> None:
     print(f"Đã lưu danh sách mẫu lỗi : {csv_out} ({len(err_df)} mẫu)")
     print(f"Đã lưu báo cáo lỗi MD   : {md_out}")
 
-    # Trích xuất Attention Map nếu người dùng cung cấp checkpoint PhoBERT
-    if args.phobert_ckpt is not None and args.phobert_ckpt.exists():
+    # Trích xuất Attention Map từ checkpoint được truyền vào hoặc tự động chọn checkpoint PhoBERT tốt nhất
+    ckpt_path = args.phobert_ckpt or find_best_phobert_checkpoint(
+        args.metrics_dir, args.checkpoints_dir
+    )
+    if ckpt_path is not None and ckpt_path.exists():
         import torch
 
         sarc = err_df[err_df["error_category"].str.contains("sarcasm_candidate", na=False)]
@@ -505,7 +566,7 @@ def main() -> None:
         chosen = chosen.head(args.attention_samples)
 
         # Ưu tiên lấy đúng văn bản đã tách từ (nếu có data/processed) khớp với checkpoint PhoBERT
-        ckpt_meta = torch.load(args.phobert_ckpt, map_location="cpu", weights_only=True)
+        ckpt_meta = torch.load(ckpt_path, map_location="cpu", weights_only=True)
         seg_mode = ckpt_meta.get("segmentation", "word")
         proc_test = Path("data/processed/uit_vsfc") / f"test_{seg_mode}.csv"
         if proc_test.exists():
@@ -515,7 +576,7 @@ def main() -> None:
             texts_for_attn = chosen["raw_sentence"].tolist()
 
         attn_records = extract_phobert_attention(
-            ckpt_path=args.phobert_ckpt,
+            ckpt_path=ckpt_path,
             sentences=texts_for_attn,
             true_labels=chosen["label"].tolist(),
         )
@@ -524,7 +585,7 @@ def main() -> None:
         )
         print(f"Đã xuất biểu đồ Attention Map PhoBERT: {attn_fig}")
     else:
-        print("[Bỏ qua Attention Map] Truyền --phobert-ckpt outputs/checkpoints/<run>.pt sau khi train PhoBERT.")
+        print("[Bỏ qua Attention Map] Chưa tìm thấy checkpoint PhoBERT trong outputs/checkpoints/.")
 
 
 if __name__ == "__main__":
