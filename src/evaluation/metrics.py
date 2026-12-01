@@ -23,6 +23,25 @@ LABEL_IDS = [0, 1, 2]
 LABEL_NAMES = ["Negative", "Neutral", "Positive"]
 
 
+def format_run_name(
+    model_tag: str,
+    dataset: str,
+    seg: str,
+    variant: str,
+    seed: int = 42,
+    default_dataset: str = "uit_vsfc",
+    default_seed: int = 42,
+) -> str:
+    """Tạo tên run ngắn gọn, nhất quán (ẩn dataset mặc định và seed=42)."""
+    parts = [model_tag]
+    if dataset and dataset != default_dataset:
+        parts.append(dataset)
+    parts.extend([seg, variant])
+    if seed != default_seed:
+        parts.append(f"s{seed}")
+    return "_".join(parts)
+
+
 def compute_classification_metrics(
     y_true: Sequence[int],
     y_pred: Sequence[int],

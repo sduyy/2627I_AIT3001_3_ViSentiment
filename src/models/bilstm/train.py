@@ -20,6 +20,7 @@ from tqdm import tqdm
 
 from src.evaluation.metrics import (
     compute_classification_metrics,
+    format_run_name,
     plot_confusion_matrix,
     save_metrics,
     save_predictions,
@@ -192,10 +193,10 @@ def main() -> None:
     if freeze_emb and args.embedding != "random":
         variant_parts.append("freeze")
     if args.weighted_loss:
-        variant_parts.append(f"weighted_{weight_mode}")
+        variant_parts.append("weighted" if weight_mode == "sqrt" else f"weighted_{weight_mode}")
     variant = "_".join(variant_parts)
 
-    run_name = f"bilstm_{dataset_name}_{args.seg}_{variant}_s{seed}"
+    run_name = format_run_name("bilstm", dataset_name, args.seg, variant, seed=seed)
     wandb_mode = args.wandb_mode or cfg.get("wandb", {}).get("mode", "offline")
 
     print(f"=== Khởi tạo run: {run_name} | Device: {device} ===")
@@ -466,7 +467,9 @@ def main() -> None:
             var_df = load_split(processed_dir, f"{eval_split}_{args.seg}.csv")
             var_ds = VSFCDataset(var_df, vocab=vocab, max_len=max_len)
             var_loader = DataLoader(var_ds, batch_size=batch_size, shuffle=False, collate_fn=collate_fn)
-            var_run_name = f"bilstm_{dataset_name}_{args.seg}_{variant}_{suffix}_s{seed}"
+            var_run_name = format_run_name(
+                "bilstm", dataset_name, args.seg, f"{variant}_{suffix}", seed=seed
+            )
             var_payload = _eval_and_save(
                 var_loader,
                 var_run_name,
