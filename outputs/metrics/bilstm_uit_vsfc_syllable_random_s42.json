@@ -6,16 +6,16 @@
   "eval_split": "test",
   "seed": 42,
   "best_epoch": 6,
-  "val_macro_f1": 0.813356,
+  "val_macro_f1": 0.81169,
   "vocab_size": 2511,
   "vocab_coverage_pct": 0.0,
-  "accuracy": 0.90777,
-  "macro_f1": 0.76379,
+  "accuracy": 0.905875,
+  "macro_f1": 0.759344,
   "f1_per_class": {
-    "negative": 0.927166,
-    "neutral": 0.435115,
-    "positive": 0.929089
+    "negative": 0.923445,
+    "neutral": 0.427419,
+    "positive": 0.927169
   },
-  "train_time_sec": 56.296,
-  "wandb_run_url": "wandb\\offline-run-20261123_113119-g0g0mq54\\files"
+  "train_time_sec": 273.747,
+  "wandb_run_url": "wandb\\offline-run-20261201_112416-aaaufz4y\\files"
 }

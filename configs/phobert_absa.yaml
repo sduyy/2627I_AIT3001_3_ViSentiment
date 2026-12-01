@@ -1,0 +1,36 @@
+project: "visentiment"
+seed: 42
+
+data:
+  dataset: "uit_visfd"
+  processed_dir: "data/processed/uit_visfd"
+  max_len: 192              # EDA UIT-ViSFD P99=107 từ; 192 token BPE nằm trong giới hạn 256 của PhoBERT
+
+model:
+  pretrained_name: "vinai/phobert-base-v2"
+  dropout: 0.2
+  pooling: "cls"
+
+training:
+  batch_size: 16
+  epochs: 6
+  lr: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  grad_clip: 1.0
+  patience: 2
+  sentiment_loss_weight: 1.0
+  aspect_threshold: 0.5
+  use_pos_weight: true
+  max_pos_weight: 5.0
+  num_workers: 0
+
+wandb:
+  mode: "offline"
+  group: "phobert_absa"
+
+outputs:
+  checkpoints_dir: "outputs/checkpoints"
+  predictions_dir: "outputs/predictions"
+  metrics_dir: "outputs/metrics"
+  figures_dir: "outputs/figures"

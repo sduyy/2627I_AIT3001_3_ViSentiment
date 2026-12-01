@@ -15,6 +15,6 @@
     "neutral": 0.353659,
     "positive": 0.918191
   },
-  "train_time_sec": 2.156,
-  "wandb_run_url": "wandb\\offline-run-20261123_110309-1lcilr1h\\files"
+  "train_time_sec": 2.011,
+  "wandb_run_url": "wandb\\offline-run-20261201_112402-fcu944hk\\files"
 }

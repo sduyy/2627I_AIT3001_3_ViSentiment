@@ -138,7 +138,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 136,chứ không chỉ cách viết một đoạn code mới học từ lý thuyết .,0,0,0.701627,0.216208,0.082164
 137,"em nghĩ chỉ cần thi là đủ , chứ em đi học mấy lần , mà thấy thầy có dạy gì đâu .",0,0,0.65689,0.279727,0.063384
 138,"chia nhỏ điểm ra , mỗi buổi 1 bài lab , nộp bài lab để lấy điểm .",0,0,0.492849,0.402582,0.104568
-139,em rất hài lòng về phương pháp giảng dạy này .,2,2,0.038324,0.128103,0.833573
+139,em rất hài lòng về phương pháp giảng dạy này .,2,2,0.038324,0.128104,0.833573
 140,giảng viên sử dụng thời gian lên lớp không hiệu quả .,0,0,0.801252,0.021069,0.177679
 141,giảng viên nên đến lớp đầy đủ .,0,0,0.801584,0.044289,0.154127
 142,thầy khá tận tình .,2,2,0.024177,0.005728,0.970095
@@ -154,7 +154,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 152,đề cập nhiều thông tin mở rộng ngoài xã hội .,2,2,0.142289,0.19712,0.660591
 153,rất hài lòng nên không có gì không hài lòng .,2,1,0.338725,0.51164,0.149635
 154,cách giảng dạy của thầy rất vui .,2,2,0.027331,0.121556,0.851113
-155,phòng học còn khá ồn do công trình xây dựng .,0,0,0.913673,0.027779,0.058547
+155,phòng học còn khá ồn do công trình xây dựng .,0,0,0.913674,0.027779,0.058547
 156,gíao viên hầu như chỉ dạy qua loa cho có .,0,0,0.588793,0.325979,0.085228
 157,"gây mê , hay mắng và rất dễ hờn coloncontemn .",0,2,0.046419,0.016206,0.937374
 158,"thầy hay cho những ví dụ , trường hợp rất thực tế .",2,2,0.119844,0.009316,0.87084
@@ -197,7 +197,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 195,nên cụ thể hóa trong ví dụ .,0,0,0.826612,0.035286,0.138101
 196,cách sửa bài tập còn sơ sài .,0,0,0.748748,0.20645,0.044802
 197,"chưa học kiểm thử , bắt làm test thì sao mà làm ?",0,0,0.819052,0.167003,0.013945
-198,nên có các bài tập bắt buộc doubledot cá nhân doubledot nắm sát được tiến độ và khả năng của từng sinh viên nhóm doubledot đánh giá và hình thành kỹ năng làm việc nhóm đôi khi do không bắt buộc các bài tập nhóm và các bài tập thuyết trình mà các bạn sinh viên thụ động !,0,0,0.871942,0.055411,0.072647
+198,nên có các bài tập bắt buộc doubledot cá nhân doubledot nắm sát được tiến độ và khả năng của từng sinh viên nhóm doubledot đánh giá và hình thành kỹ năng làm việc nhóm đôi khi do không bắt buộc các bài tập nhóm và các bài tập thuyết trình mà các bạn sinh viên thụ động !,0,0,0.871942,0.055411,0.072646
 199,tại sao trong quá trình học không có một buổi tham quan một công ty đang làm về oracal hiệu quả sẽ cao hơn .,0,0,0.816027,0.118813,0.065161
 200,thực hành đi trước lý thuyết nên gây ra một số khó khăn cho sinh viên .,0,0,0.985472,0.005613,0.008915
 201,"tận tâm , hay .",2,2,0.000811,4.3e-05,0.999146
@@ -217,7 +217,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 215,cách cô giảng rất nhiệt tình .,2,2,0.007974,0.002662,0.989364
 216,"đề nghị bỏ phần thì lý thuyết vào cuối kỳ , chỉ lấy 2 cột điểm seminar giữa kỳ và đồ án cuối kỳ .",0,0,0.769009,0.224078,0.006913
 217,thầy cho nghỉ hơi nhiều tiết .,0,0,0.969023,0.016113,0.014864
-218,thầy cô cần cho thêm bài tập tài liệu về nhà cho sinh viên rèn luyện cùng với đó là cho thêm nhiều bài nghe bổ ích tăng khả năng nghe nói tiếng anh của sinh viên .,0,0,0.671948,0.027713,0.300339
+218,thầy cô cần cho thêm bài tập tài liệu về nhà cho sinh viên rèn luyện cùng với đó là cho thêm nhiều bài nghe bổ ích tăng khả năng nghe nói tiếng anh của sinh viên .,0,0,0.671949,0.027713,0.300339
 219,"vui vẻ , nhiệt huyết .",2,2,0.003978,0.002739,0.993283
 220,"thiết nghĩ giảng viên đứng lớp lý thuyết phải có kỹ năng sư phạm nhất định khả năng truyền đạt , cách hướng dẫn sinh viên , tuy nhiên tại lớp này giảng viên không làm được điều đó .",0,0,0.802158,0.152006,0.045836
 221,"bài tập rất hay và thiết thực , cho sinh viên nhiều lựa chọn .",2,2,0.043251,0.014506,0.942243
@@ -356,7 +356,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 354,"giáo viên dạy tâm huyết , có các hoạt động bổ ích liên quan tới môn học .",2,2,0.042786,0.038726,0.918488
 355,đề kiểm tra quá dễ .,0,0,0.696073,0.155679,0.148248
 356,cả cuộc sống sau này lẫn trong môn học .,1,2,0.294377,0.124345,0.581278
-357,"buổi học đầu tiên là 2 tuần sau thi giữa học kỳ , chỉ yêu cầu làm bài tập mà không cần làm đồ án môn học .",0,0,0.817508,0.172161,0.01033
+357,"buổi học đầu tiên là 2 tuần sau thi giữa học kỳ , chỉ yêu cầu làm bài tập mà không cần làm đồ án môn học .",0,0,0.817509,0.172161,0.01033
 358,cô rất đúng giờ và rất nhiệt tình trong chỉ dẫn học sinh khi có thắc mắc .,2,2,0.003198,0.003497,0.993305
 359,"không nên "" mồi "" sinh viên làm bài tập bằng điểm .",0,0,0.855486,0.13156,0.012955
 360,"rất tận tâm , nhiệt tình .",2,2,0.000259,2.5e-05,0.999715
@@ -514,7 +514,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 512,"dạy dễ hiểu , hài hước .",2,2,0.002799,0.008023,0.989179
 513,thầy giảng bài kỹ .,2,2,0.042983,0.1775,0.779517
 514,cách giảng dạy của cô rất hiệu quả .,2,2,0.072596,0.100625,0.826779
-515,cụ thể doubledot về việc hướng dẫn bài tập về nội dung đó .,1,0,0.397197,0.255439,0.347363
+515,cụ thể doubledot về việc hướng dẫn bài tập về nội dung đó .,1,0,0.397198,0.255439,0.347363
 516,đề quá khó !,0,0,0.977344,0.012641,0.010015
 517,môn học tốt .,2,2,0.097086,0.027098,0.875815
 518,"giảng dạy chi tiết , nhiệt tình .",2,2,0.011662,0.006227,0.982111
@@ -670,7 +670,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 668,hướng dẫn rõ ràng cách thực hiện .,2,1,0.185844,0.432064,0.382091
 669,phương pháp dạy hiệu quả .,2,2,0.097155,0.017586,0.885259
 670,dạy được .,2,1,0.104915,0.834212,0.060873
-671,"thầy có nhiều kinh nghiệm , hỗ trợ sinh viên cho việc thực hành các bài tập trên lớp .",2,2,0.373201,0.061583,0.565216
+671,"thầy có nhiều kinh nghiệm , hỗ trợ sinh viên cho việc thực hành các bài tập trên lớp .",2,2,0.373202,0.061583,0.565216
 672,thầy luôn đến lớp đúng giờ và giảng dạy nhiệt tình .,2,2,0.003808,0.006061,0.990131
 673,cô dạy rất vui và nhiệt tình dễ hiểu bài .,2,2,0.000181,4.1e-05,0.999777
 674,thầy nên tương tác với sinh viên nhiều hơn ạ .,0,0,0.983631,0.006478,0.009891
@@ -813,7 +813,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 811,tốc độ dạy nhanh .,0,0,0.741478,0.133704,0.124817
 812,"tận tình , vui tính .",2,2,0.001132,0.000501,0.998367
 813,kết thúc môn học mà không được cái gì hết .,0,0,0.762939,0.214804,0.022257
-814,chấm điểm gắt .,0,1,0.361204,0.596315,0.042481
+814,chấm điểm gắt .,0,1,0.361204,0.596315,0.04248
 815,cô dạy giỏi chu đáo .,2,2,0.05299,0.070967,0.876043
 816,không nên dựa theo ví dụ trong đề cương .,0,0,0.907613,0.067239,0.025149
 817,rèn luyện kỹ năng làm bài tập .,2,2,0.140507,0.108849,0.750644
@@ -1454,7 +1454,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 1452,các bài tập thực hành vận dụng được kiến thức đã học trên lớp .,2,2,0.45049,0.051858,0.497652
 1453,"cần có tài liệu thực hành phù hợp , cập nhật với bài giảng của giảng viên .",0,0,0.836632,0.081929,0.081439
 1454,vì đặc thù môn mạng máy tính lại cần có mạng .,0,0,0.911096,0.069037,0.019868
-1455,giảng viên giảng bài chậm lại một chút .,0,0,0.503473,0.333554,0.162973
+1455,giảng viên giảng bài chậm lại một chút .,0,0,0.503474,0.333554,0.162973
 1456,nên biên soạn một bộ tài liệu hướng dẫn thực hành chi tiết .,0,0,0.782265,0.081868,0.135867
 1457,"sử dụng website môn học , trang thiết bị phục vu giảng dạy còn hạn chế máy chiếu quá mờ , phòng học bị nắng .",0,0,0.98748,0.006298,0.006222
 1458,cô tận tâm và nhiệt tình .,2,2,0.000998,0.000287,0.998715
@@ -1647,7 +1647,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 1645,"thầy dạy hay , kiến thức thầy có rất nhiều .",2,2,0.008645,0.010248,0.981107
 1646,cho thêm bài tập và ví dụ hiểu rõ cách cài đặt thuật toán .,0,0,0.566339,0.263576,0.170085
 1647,giáo viên dạy thực hành cần giảng giải nhiều hơn cho sinh viên hiểu .,0,0,0.948001,0.002916,0.049083
-1648,"phương pháp dạy thực hành của thầy rất hay , chỉ cho mục tiêu để thực hiện , chứ không đưa code , từ đó các sinh viên có cơ hội tìm hiểu chuyên sâu về các bài thực hành .",2,0,0.502331,0.04792,0.44975
+1648,"phương pháp dạy thực hành của thầy rất hay , chỉ cho mục tiêu để thực hiện , chứ không đưa code , từ đó các sinh viên có cơ hội tìm hiểu chuyên sâu về các bài thực hành .",2,0,0.502331,0.04792,0.449749
 1649,"thầy hay để thầy khác dạy thế , thầy dạy thế dạy không hiểu bài thầy dạy thế không cùng cách dạy với thầy wzjwz151 .",0,0,0.596715,0.244084,0.159201
 1650,tổ chức tham quan doanh nghiệp .,2,0,0.435847,0.180388,0.383765
 1651,giáo viên năng động .,2,2,0.147511,0.218725,0.633764
@@ -1877,7 +1877,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 1875,thầy rất nhiệt tình giảng dạy và giúp đỡ sinh viên .,2,2,0.001406,0.001068,0.997525
 1876,yêu cầu khá cao cho sinh viên về môn học .,0,0,0.6951,0.047294,0.257606
 1877,hiếm có giảng viên nào truyền đạt cảm hứng học tập và cả kiến thức bổ ích như thầy .,2,2,0.095839,0.050068,0.854093
-1878,"kiến thức thu được là con số 0 , ngao ngán với bài tập cách giảng dạy của giảng viên .",0,1,0.218864,0.582215,0.198921
+1878,"kiến thức thu được là con số 0 , ngao ngán với bài tập cách giảng dạy của giảng viên .",0,1,0.218865,0.582215,0.198921
 1879,"giảng viên cần linh hoạt , không cứng nhắc chỉ ngồi đọc slide , cần có cách giảng dạy phù hợp để sinh viên dễ tiếp thu hơn .",0,0,0.989681,0.002701,0.007619
 1880,"nhiệt tình , nghiêm khắc .",2,2,0.03467,0.031709,0.933621
 1881,"không cho bài tập thêm , toàn sửa lại ví dụ trong slide và sửa khá nhanh , sinh viên khó theo kịp .",0,0,0.990744,0.001707,0.00755
@@ -1955,7 +1955,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 1953,cách dạy của cô thương rất hiệu quả .,2,2,0.020037,0.021765,0.958198
 1954,"thầy dạy vui , dễ hiểu , rõ ràng .",2,2,0.002927,0.001166,0.995907
 1955,"em được biết đây là kỳ dạy cuối cùng của thầy nên em chúc thầy sức khỏe dồi dào , gia đình hạnh phúc .",1,0,0.444998,0.22399,0.331011
-1956,cho sinh viên những bài tập cơ bản để tìm hiểu về bài giảng lý thuyết .,1,0,0.413295,0.228734,0.357971
+1956,cho sinh viên những bài tập cơ bản để tìm hiểu về bài giảng lý thuyết .,1,0,0.413296,0.228734,0.357971
 1957,slide chưa cập nhật với tình hình ngành hiện nay .,0,0,0.947251,0.036002,0.016747
 1958,cô rất hay .,2,2,0.001777,0.000942,0.997281
 1959,"cô giảng bài cụ thể , áp dụng vào thực tế rõ ràng .",2,2,0.117114,0.026079,0.856807
@@ -2023,7 +2023,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 2021,"cung cấp giáo trình đầy đủ , phiên bản có thể xem được trên máy tính pdf hoặc doc .",2,0,0.58724,0.186193,0.226566
 2022,giảng khó hiểu hơn các thầy cô khác .,0,0,0.942173,0.03806,0.019767
 2023,"thầy tận tình , giúp học sinh nếu học sinh hỏi .",2,2,0.031401,0.009158,0.95944
-2024,sáng tạo dễ tiếp thu .,2,2,0.04595,0.015741,0.938309
+2024,sáng tạo dễ tiếp thu .,2,2,0.045949,0.015741,0.938309
 2025,"giảng dạy đầy tâm huyết , chuyên nghiệp trong giờ học .",2,2,0.033033,0.026003,0.940964
 2026,bài học sinh động và tạo cơ hội cho học viên năng động và giao tiếp nhiều .,2,2,0.06031,0.017281,0.922409
 2027,chỉ cần cho bài tập qua web môn học sinh viên sẽ làm .,1,0,0.586756,0.368742,0.044502
@@ -2284,7 +2284,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 2282,nên có những tài liệu chủ yếu để sinh viên có thể dễ dàng tham khảo hơn .,0,0,0.967613,0.004165,0.028222
 2283,yêu cầu cao .,0,0,0.686677,0.082204,0.231118
 2284,"và thầy cứ chấm từng bạn từng bạn cho đến khi thầy bước đến chấm bài của tôi , lúc đầu tôi cứ nghĩ là thầy cũng sẽ như bao bạn khác chỉ hỏi lý thuyết và cách áp dụng vào đồ án , nhưng không thầy hỏi chính xác từng đoạn code cái này làm gì cái kia làm gì , và kết cục chắc các bạn cũng biết rồi , tôi đã tạch môn này .",0,1,0.388903,0.597843,0.013254
-2285,rất thất vọng !,0,0,0.519176,0.251999,0.228825
+2285,rất thất vọng !,0,0,0.519176,0.252,0.228825
 2286,"thầy rất nhiệt tình , thầy giúp sinh viên chủ động hơn .",2,2,0.011516,0.001051,0.987433
 2287,giảng viên dạy nhiệt tình .,2,2,0.001082,0.001629,0.997289
 2288,"thầy dạy có tâm , sau mỗi nhóm thuyết trình thầy sẽ nói lại đề tài mà nhóm thuyết trình là gì ?",2,1,0.305878,0.369481,0.324641
@@ -2336,7 +2336,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 2334,"em chỉ dám thỉnh cầu quý thầy cô soạn ra một bộ tài liệu mà có thể giúp sinh viên tự nghiên cứu , học tập môn này hiệu quả hơn .",0,0,0.512471,0.200351,0.287178
 2335,về bài ngữ pháp trên moodle doubledot giảng viên chỉ chấm có làm hay không và đếm số bài mà không cần xem nội dung sinh viên có làm đúng hay không và không sửa bài ngữ pháp trên moodle .,0,0,0.944742,0.019387,0.035871
 2336,"nhiệt thình , hiền lành .",2,2,0.077582,0.30181,0.620607
-2337,cho bài tập từ dễ tới khó .,1,0,0.722671,0.101057,0.176271
+2337,cho bài tập từ dễ tới khó .,1,0,0.722672,0.101057,0.176271
 2338,cho bài tập hợp lý giúp tiếp cận kiến thức theo nhiều hướng .,2,2,0.101659,0.109402,0.78894
 2339,"thầy nên thông báo nghỉ học trước vài ngày , thầy nên giải các bài tập cũng như hướng dẫn làm bài tập mới một cách cụ thể và giảm độ nâng cao so với trình độ tụi em .",0,0,0.983803,0.002219,0.013978
 2340,giáo viên rất tận tình giảng dạy dễ tiếp thu .,2,2,0.0025,0.004328,0.993172
@@ -2711,7 +2711,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 2709,thay đổi phương pháp dạy học để sinh viên dễ tiếp thu kiến thức hơn .,0,0,0.656129,0.025528,0.318343
 2710,phòng học và thiết bị cần được cải thiện .,0,0,0.955533,0.020365,0.024102
 2711,cô đến đúng giờ và giảng bài khá dễ hiểu .,2,2,0.023736,0.019643,0.956622
-2712,chép bài nhiều .,0,0,0.563595,0.271649,0.164755
+2712,chép bài nhiều .,0,0,0.563596,0.271649,0.164755
 2713,thầy giảng dạy không thu hút cho lắm .,0,0,0.936763,0.040073,0.023164
 2714,truyền đạt nội dung rất dễ hiểu .,2,2,0.032686,0.015205,0.952109
 2715,giúp học sinh hiểu bài tốt .,2,2,0.011885,0.002266,0.985849
@@ -2725,7 +2725,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 2723,em chưa bao giờ được thầy reply mail .,0,1,0.45153,0.462386,0.086084
 2724,"cần xem lại những chiếc máy chiếu ở phòng wzjwz40 rất mờ so với phòng wzjwz41 , khi chiếu demo không thấy gì hết !",0,0,0.984951,0.008182,0.006867
 2725,chăm chú bài tập .,1,2,0.299136,0.343012,0.357852
-2726,cô sẵn sàng giảng lại bài cho cả lớp khi có phần khó hiểu .,2,0,0.68342,0.075263,0.241318
+2726,cô sẵn sàng giảng lại bài cho cả lớp khi có phần khó hiểu .,2,0,0.68342,0.075263,0.241317
 2727,"phòng học chất lượng còn kém phòng lab thực hành có đầu tư , máy tính tốt , còn các thiết bị thực hành đầy đủ nhưng còn hỏng hóc nhiều .",0,0,0.963522,0.011343,0.025135
 2728,em rất hài lòng với cách thức giảng dạy của giảng viên cũng như cách thức ra bài tập cho sinh viên .,2,2,0.227087,0.275838,0.497075
 2729,do phòng thực hành quá nhỏ nên phòng đào tạo cần chia ca thực hành chứ không nên đề các bạn kéo đến và không có chỗ ngồi .,0,0,0.981833,0.016139,0.002028
@@ -2741,7 +2741,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 2739,"giảng viên dạy rất nhiệt tình , dễ hiểu , gần gũi với sinh viên .",2,2,0.000298,4.6e-05,0.999656
 2740,"thầy tận tâm , giảng bài dễ hiểu .",2,2,0.001389,0.002022,0.996588
 2741,giáo viên rất nhiệt tình vui vẻ .,2,2,0.000419,0.000753,0.998828
-2742,cách dạy của thầy có sự hứng thú cao .,2,2,0.217727,0.210588,0.571684
+2742,cách dạy của thầy có sự hứng thú cao .,2,2,0.217728,0.210588,0.571684
 2743,thiết nghĩ nhà trường cần đặt chuẩn tiếng anh đầu vào cho lớp chất lượng cao cao hơn nữa để lớp có thể thực sự học bằng tiếng anh .,0,0,0.969706,0.011454,0.01884
 2744,giảng dạy thực tế .,1,2,0.215537,0.274471,0.509993
 2745,chất lượng môn học tốt .,2,2,0.12934,0.013094,0.857566
@@ -2944,10 +2944,10 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 2942,"phương pháp dạy dễ hiểu , cách tiếp cận đơn giản và hấp dẫn .",2,2,0.08059,0.068231,0.851179
 2943,giảng viên rất rất nhiệt tình .,2,2,0.002594,0.002347,0.99506
 2944,"chào quý thầy cô , phương pháp học tập mới cdio em cảm thấy được áp dụng không hợp lý , ví dụ tuần này thầy wzjwz39 đang dạy vấn đề đó , do kiến thức còn nhiều nên sinh viên chưa nắm , đến tuần sau thầy toàn vào lại dạy một kiến thức hoàn toàn khác .",0,0,0.87951,0.018414,0.102076
-2945,"mặt khác rất thân thiện với sinh viên , tạo thiện cảm tốt đẹp nên sinh viên tự khắc đi học đầy đủ mà không cần phương pháp điểm danh ép buộc cổ hủ .",2,2,0.372808,0.014496,0.612696
+2945,"mặt khác rất thân thiện với sinh viên , tạo thiện cảm tốt đẹp nên sinh viên tự khắc đi học đầy đủ mà không cần phương pháp điểm danh ép buộc cổ hủ .",2,2,0.372808,0.014496,0.612695
 2946,mong cô sẽ dạy chậm hơn chút để tụi em có thể theo kịp !,0,0,0.921457,0.03471,0.043834
 2947,"thầy dạy chưa chủ động giải đáp các thắc mắc lớn của môn học , chủ yếu chỉ giải đáp thắc mắc có sẵn .",0,0,0.69389,0.060182,0.245928
-2948,"có tương tác với sinh viên , thường xuyên cho lên bảng làm bài .",2,1,0.198423,0.677266,0.124311
+2948,"có tương tác với sinh viên , thường xuyên cho lên bảng làm bài .",2,1,0.198424,0.677266,0.124311
 2949,máy chiếu phòng học quá mờ .,0,0,0.989012,0.006135,0.004853
 2950,nâng cao kiến thức .,2,2,0.24962,0.206302,0.544077
 2951,giảng viên truyền đạt rất tốt .,2,2,0.006293,0.004184,0.989523
@@ -3132,7 +3132,7 @@ id,raw_sentence,label,pred,prob_0,prob_1,prob_2
 3130,giảng kỹ lý thuyết trước khi cho sinh viên bắt đầu thực hành .,2,0,0.668488,0.053024,0.278488
 3131,thầy dạy rất tích cực .,2,2,0.013895,0.00462,0.981486
 3132,đối với môn anh văn tránh sa đà vào chỉ luyện tập kỹ năng về đọc và viết mà nên thực hành kỹ năng nghe nói nhiều hơn và hiệu quả hơn .,0,0,0.944138,0.002801,0.053061
-3133,"thầy chịu khó , dạy kỹ nếu sinh viên chưa hiểu .",2,0,0.553656,0.009149,0.437195
+3133,"thầy chịu khó , dạy kỹ nếu sinh viên chưa hiểu .",2,0,0.553656,0.009149,0.437194
 3134,"thầy rất dễ tính , lớp học vui tạo sự hào hứng , mỗi khi tới lớp .",2,2,0.050392,0.033871,0.915738
 3135,thầy tận tình hay trao đổi nhiều với lớp .,2,2,0.059701,0.013009,0.92729
 3136,em thấy vấn đề điểm danh khi đi học là không hiệu quả .,0,0,0.546741,0.401321,0.051938

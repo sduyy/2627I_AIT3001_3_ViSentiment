@@ -17,6 +17,9 @@ class WandbLogger:
         mode: str = "offline",
         tags: Optional[List[str]] = None,
         save_dir: str | Path = ".",
+        group: Optional[str] = None,
+        job_type: Optional[str] = None,
+        entity: Optional[str] = None,
     ) -> None:
         self.mode = mode
         self.run = None
@@ -28,15 +31,23 @@ class WandbLogger:
         try:
             import wandb
 
-            self.run = wandb.init(
-                project=project,
-                name=run_name or None,
-                config=config or {},
-                mode=mode,
-                tags=tags,
-                dir=str(save_dir),
-                reinit="finish_previous",
-            )
+            init_kwargs: Dict[str, Any] = {
+                "project": project,
+                "name": run_name or None,
+                "config": config or {},
+                "mode": mode,
+                "tags": tags,
+                "dir": str(save_dir),
+                "reinit": "finish_previous",
+            }
+            if group:
+                init_kwargs["group"] = group
+            if job_type:
+                init_kwargs["job_type"] = job_type
+            if entity:
+                init_kwargs["entity"] = entity
+
+            self.run = wandb.init(**init_kwargs)
             if self.run is not None:
                 self.run_url = getattr(self.run, "url", "") or str(
                     getattr(self.run, "dir", "")
@@ -54,6 +65,33 @@ class WandbLogger:
             self.run.log(metrics, step=step)
         else:
             self.run.log(metrics)
+
+    def log_image(
+        self,
+        key: str,
+        image_path: str | Path,
+        caption: Optional[str] = None,
+    ) -> None:
+        """Ghi log biểu đồ (Confusion Matrix, Learning Curve, Attention Map) lên W&B."""
+        if self.run is None:
+            return
+        try:
+            import wandb
+
+            self.run.log({key: wandb.Image(str(image_path), caption=caption)})
+        except Exception as exc:
+            print(f"[W&B] Không thể log ảnh '{key}' ({exc}).")
+
+    def log_table(self, key: str, dataframe: Any) -> None:
+        """Ghi log bảng dữ liệu (pandas DataFrame) lên W&B."""
+        if self.run is None:
+            return
+        try:
+            import wandb
+
+            self.run.log({key: wandb.Table(dataframe=dataframe)})
+        except Exception as exc:
+            print(f"[W&B] Không thể log bảng '{key}' ({exc}).")
 
     def log_summary(self, summary: Dict[str, Any]) -> None:
         """Cập nhật bảng summary cuối cùng của run."""

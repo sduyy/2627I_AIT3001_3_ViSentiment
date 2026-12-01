@@ -5,17 +5,17 @@
   "variant": "random",
   "eval_split": "test",
   "seed": 42,
-  "best_epoch": 14,
-  "val_macro_f1": 0.822685,
+  "best_epoch": 11,
+  "val_macro_f1": 0.824035,
   "vocab_size": 3657,
   "vocab_coverage_pct": 0.0,
-  "accuracy": 0.898926,
-  "macro_f1": 0.760413,
+  "accuracy": 0.904611,
+  "macro_f1": 0.761437,
   "f1_per_class": {
-    "negative": 0.920224,
-    "neutral": 0.436482,
-    "positive": 0.924534
+    "negative": 0.923291,
+    "neutral": 0.431095,
+    "positive": 0.929924
   },
-  "train_time_sec": 83.107,
-  "wandb_run_url": "wandb\\offline-run-20261123_113310-ngf2rdzt\\files"
+  "train_time_sec": 343.506,
+  "wandb_run_url": "wandb\\offline-run-20261201_112902-gilf3oj8\\files"
 }

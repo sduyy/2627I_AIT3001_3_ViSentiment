@@ -1,0 +1,200 @@
+id,raw_sentence,label,pred,prob_0,prob_1,prob_2,pred_conf,is_error,pred_tfidf_lr,pred_bilstm,no_accent_flip,error_category,true_name,pred_name
+2290,"giảng viên thực hành nhiều bài thực hành trực quan , giảng dễ hiểu .",0,2,0.005347,0.005177,0.989476,0.989476,True,2,2,False,sarcasm_candidate,Negative,Positive
+2470,"dạy liên hệ thực tế , giảng dễ hiểu .",0,2,0.0053,0.005279,0.989422,0.989422,True,2,2,False,sarcasm_candidate,Negative,Positive
+1085,sự tận tình .,1,2,0.004856,0.006139,0.989005,0.989005,True,2,2,False,neutral_confusion,Neutral,Positive
+971,giáo viên truyền đạt kinh nghiệm thực tế nhiều .,1,2,0.005159,0.005841,0.989,0.989,True,2,2,False,neutral_confusion,Neutral,Positive
+121,"ví dụ phù hợp với nội dung kiến thức , hướng dẫn chi tiết .",1,2,0.005235,0.005857,0.988908,0.988908,True,2,2,False,neutral_confusion,Neutral,Positive
+1527,"nghiêm khắc trong khi dạy , kiến thức chuyên ngành cao .",0,2,0.005464,0.005777,0.988759,0.988759,True,2,2,False,sarcasm_candidate,Negative,Positive
+1107,thầy dạy đủ nội dung bài học .,1,2,0.004853,0.006917,0.98823,0.98823,True,2,2,False,neutral_confusion,Neutral,Positive
+2770,"dạy dễ hiểu , không bị rối .",0,2,0.006605,0.005365,0.98803,0.98803,True,2,2,False,sarcasm_candidate,Negative,Positive
+2365,lắng nghe cách giải quyết vấn đề của sinh viên .,1,2,0.005868,0.006388,0.987744,0.987744,True,2,2,False,neutral_confusion,Neutral,Positive
+2875,dạy kỹ các phần quan trọng .,1,2,0.006688,0.00561,0.987703,0.987703,True,2,2,False,neutral_confusion,Neutral,Positive
+1486,luôn dạy đúng và đủ số tiết .,1,2,0.006172,0.006355,0.987473,0.987473,True,1,2,False,neutral_confusion,Neutral,Positive
+1624,giáo viên tạo nhiều cơ hội cho sinh viên được luyện nói tiếng anh trên lớp .,1,2,0.0072,0.00543,0.98737,0.98737,True,2,2,False,neutral_confusion,Neutral,Positive
+453,bài tập đầy đủ .,1,2,0.005249,0.007989,0.986762,0.986762,True,2,2,False,neutral_confusion,Neutral,Positive
+931,nói dễ nghe .,1,2,0.007056,0.006246,0.986698,0.986698,True,2,2,False,neutral_confusion,Neutral,Positive
+1378,dạy tương đối đầy đủ chương trình .,1,2,0.006545,0.006766,0.986689,0.986689,True,2,2,False,neutral_confusion,Neutral,Positive
+2606,"thầy giảng nhiệt tình , sát trọng tâm , dễ hiểu , mong thầy kỳ sau sẽ dạy môn xác xuất thống kê .",1,2,0.008248,0.005238,0.986514,0.986514,True,2,2,False,neutral_confusion,Neutral,Positive
+436,làm bài giảng sinh động .,0,2,0.007673,0.005866,0.986462,0.986462,True,2,2,False,sarcasm_candidate,Negative,Positive
+2273,thầy dạy ổn .,1,2,0.005551,0.008456,0.985993,0.985993,True,2,2,False,neutral_confusion,Neutral,Positive
+457,bài giảng bằng tiếng anh giúp sinh viên tiếp cận ngoại ngữ tốt hơn .,0,2,0.008536,0.005765,0.985699,0.985699,True,2,0,False,sarcasm_candidate,Negative,Positive
+458,có cung cấp tài liệu cho sinh viên .,1,2,0.005172,0.009283,0.985546,0.985546,True,2,2,False,neutral_confusion,Neutral,Positive
+2773,giảng viên chia thành nhiều nhóm để sinh viên thảo luận có hiệu quả .,0,2,0.008925,0.005768,0.985307,0.985307,True,2,2,False,sarcasm_candidate,Negative,Positive
+2744,giảng dạy thực tế .,1,2,0.006038,0.008743,0.985219,0.985219,True,2,2,False,neutral_confusion,Neutral,Positive
+1422,thầy dạy ổn ạ .,1,2,0.005414,0.010134,0.984452,0.984452,True,1,1,False,neutral_confusion,Neutral,Positive
+488,ngoài ra còn nhiều kiến thức ngoài .,1,2,0.007032,0.008675,0.984292,0.984292,True,2,2,False,neutral_confusion,Neutral,Positive
+3021,đó là một động lực rất lớn để tụi em hoàn thành hết tất cả bài tập của thầy .,1,2,0.008046,0.007723,0.984231,0.984231,True,2,2,False,neutral_confusion,Neutral,Positive
+3105,đi học rất ít nên rất mất công người đi dậy .,1,0,0.984206,0.007312,0.008482,0.984206,True,0,0,False,neutral_confusion,Neutral,Negative
+1482,không song song với kiến thức được học ở lớp lý thuyết .,2,0,0.984137,0.007722,0.00814,0.984137,True,0,0,False,sarcasm_candidate,Positive,Negative
+1338,còn nghỉ giữa buổi khá nhiều và làm tốn thời gian vô ích .,2,0,0.984084,0.007184,0.008733,0.984084,True,0,0,False,sarcasm_candidate,Positive,Negative
+2369,nên cho thực hành nhiều hơn .,2,0,0.984054,0.007204,0.008741,0.984054,True,0,0,False,sarcasm_candidate,Positive,Negative
+1487,thầy không up slide bài giảng lên website môn học .,2,0,0.983994,0.007706,0.0083,0.983994,True,0,0,False,sarcasm_candidate,Positive,Negative
+2044,giúp sinh viên tiếp thu kiến thức nhưng không làm nhàm chán .,0,2,0.010068,0.006131,0.983801,0.983801,True,0,0,False,sarcasm_candidate,Negative,Positive
+214,cô hoàng toàn không dùng courses hay các phương tiện liên lạc thông báo .,2,0,0.9838,0.00791,0.00829,0.9838,True,0,0,False,sarcasm_candidate,Positive,Negative
+1363,slide bài giảng chưa được đưa lên .,2,0,0.983725,0.008503,0.007772,0.983725,True,0,0,False,sarcasm_candidate,Positive,Negative
+1427,quá nhiều kiến thức cần nắm nhưng thời gian có hạn .,1,0,0.983692,0.007856,0.008453,0.983692,True,0,0,False,neutral_confusion,Neutral,Negative
+247,"hay giải theo cách của mình , chưa giải thích được nhiều thắc mắc của sinh viên .",2,0,0.983522,0.007096,0.009382,0.983522,True,0,0,False,sarcasm_candidate,Positive,Negative
+1359,"nói hơi nhanh , cho bài tập thêm hơi khó .",2,0,0.98346,0.008048,0.008492,0.98346,True,0,0,False,sarcasm_candidate,Positive,Negative
+806,"thầy có vẻ hơi bận rộn , gặp thầy có vẻ khó .",1,0,0.983451,0.007597,0.008952,0.983451,True,1,0,False,neutral_confusion,Neutral,Negative
+726,em thấy thầy giảng hơi bị buồn ngủ .,2,0,0.98336,0.009021,0.007619,0.98336,True,0,0,False,sarcasm_candidate,Positive,Negative
+1780,nên nhiều vấn đề thầy giảng còn hơi mông lung khó hiểu .,2,0,0.983286,0.008157,0.008557,0.983286,True,0,0,False,sarcasm_candidate,Positive,Negative
+1335,thầy nên cho nhiều ví dụ hơn .,2,0,0.983276,0.007234,0.00949,0.983276,True,0,0,False,sarcasm_candidate,Positive,Negative
+1910,ví dụ của thầy cũng chưa rõ ràng .,2,0,0.983109,0.008252,0.008639,0.983109,True,0,0,False,sarcasm_candidate,Positive,Negative
+2782,thay vì đưa bài ra rồi bảo các bạn nộp kết quả .,1,0,0.982991,0.009497,0.007513,0.982991,True,0,0,False,neutral_confusion,Neutral,Negative
+1111,có thể nhiều bạn thích nhưng bản thân mình thấy thầy nói một vấn đề hơi dài dòng .,1,0,0.982976,0.008749,0.008275,0.982976,True,0,0,False,neutral_confusion,Neutral,Negative
+1952,vì thầy không đến lớp giảng dạy bữa nào cả nên em không biết nhận xét .,1,0,0.982792,0.009275,0.007933,0.982792,True,0,0,False,neutral_confusion,Neutral,Negative
+1447,thầy dạy khá ổn .,1,2,0.008042,0.009211,0.982747,0.982747,True,2,2,False,neutral_confusion,Neutral,Positive
+3031,cách dạy của thầy rất có vấn đề .,2,0,0.982578,0.006986,0.010436,0.982578,True,2,2,False,sarcasm_candidate,Positive,Negative
+2748,cần có giáo trình chi tiết về môn học cho sinh viên dễ nắm bắt .,2,0,0.982476,0.006372,0.011151,0.982476,True,0,0,False,sarcasm_candidate,Positive,Negative
+773,cho sinh viên hiểu rõ về nội dung môn học .,0,2,0.011561,0.006039,0.982401,0.982401,True,2,2,False,sarcasm_candidate,Negative,Positive
+531,nhiều bài thuyết trình .,1,2,0.007907,0.009707,0.982387,0.982387,True,1,1,False,neutral_confusion,Neutral,Positive
+970,do khi ra trường các công ty chủ yếu đánh mạnh phần thực hành và vận dụng .,1,0,0.982372,0.008483,0.009145,0.982372,True,0,0,False,neutral_confusion,Neutral,Negative
+2546,bài thực hành nên mang tính chất bắt buộc hoặc khuyến khích sinh viên làm để lấy điểm cộng để tạo động lực cũng như hứng thú với bài thực hành hơn .,2,0,0.982266,0.007412,0.010321,0.982266,True,0,0,False,sarcasm_candidate,Positive,Negative
+1514,cho các nhóm lên trình bày để tránh việc các bạn copy bài trên mạng và không hiểu bài .,2,0,0.98224,0.007297,0.010463,0.98224,True,0,0,False,sarcasm_candidate,Positive,Negative
+1150,lên lớp đều .,1,2,0.008992,0.008879,0.982129,0.982129,True,2,1,False,neutral_confusion,Neutral,Positive
+2391,"bài tập thầy cho quá khó , nhưng không sao đề ra như vậy mới nâng cao trình độ của tụi em .",2,0,0.982118,0.007572,0.01031,0.982118,True,0,0,False,sarcasm_candidate,Positive,Negative
+3124,chô tiếng việt giống như là copy nguyên văn từ google dịch vậy .,1,0,0.982102,0.010169,0.007729,0.982102,True,1,0,False,neutral_confusion,Neutral,Negative
+1028,vì giữa kỳ do em bỏ lở .,1,0,0.981964,0.01045,0.007586,0.981964,True,1,1,False,neutral_confusion,Neutral,Negative
+2621,đi sâu vào vấn đề khó hơn .,2,0,0.981693,0.009484,0.008823,0.981693,True,0,0,False,sarcasm_candidate,Positive,Negative
+1078,giảng viên chưa đi sâu vào vấn đề bài học .,2,0,0.981447,0.00819,0.010363,0.981447,True,0,0,False,sarcasm_candidate,Positive,Negative
+883,"giảng viên ít dạy từ mới , cấu trúc ngữ pháp vdotv .",2,0,0.981397,0.006664,0.011939,0.981397,True,0,0,False,sarcasm_candidate,Positive,Negative
+2355,tuy nhiên thầy ít đùa .,1,0,0.981173,0.010051,0.008775,0.981173,True,0,0,False,neutral_confusion,Neutral,Negative
+35,môn học này giúp chúng em hiểu ra những vấn đề cơ bản .,1,2,0.010368,0.008646,0.980986,0.980986,True,2,2,False,neutral_confusion,Neutral,Positive
+699,đảm bảo cho sinh viên không ngủ gật .,1,2,0.010542,0.008487,0.980971,0.980971,True,0,0,False,neutral_confusion,Neutral,Positive
+753,"giảng viên truyền đạt kiến thức một cách máy móc , không có hiệu quả , tạo không gian học tập áp lực , chán nản cho sinh viên .",2,0,0.980938,0.006786,0.012276,0.980938,True,0,0,False,sarcasm_candidate,Positive,Negative
+868,cô hơi hiền .,2,0,0.98086,0.00943,0.00971,0.98086,True,1,0,False,sarcasm_candidate,Positive,Negative
+12,trong trường macbook thầy số hai thì không có máy nào số một .,2,0,0.980809,0.012419,0.006772,0.980809,True,0,0,False,sarcasm_candidate,Positive,Negative
+1956,cho sinh viên những bài tập cơ bản để tìm hiểu về bài giảng lý thuyết .,1,2,0.0117,0.007591,0.980709,0.980709,True,0,2,False,neutral_confusion,Neutral,Positive
+2722,cám ơn thầy đã giúp đỡ em .,1,2,0.006195,0.013154,0.980651,0.980651,True,1,2,False,neutral_confusion,Neutral,Positive
+123,cần có nhiều giảng viên như cô dạy hơn .,2,0,0.980171,0.006948,0.01288,0.980171,True,0,0,False,sarcasm_candidate,Positive,Negative
+3010,"có hoạt động trò chơi , hát tiếng anh .",1,2,0.007231,0.012716,0.980052,0.980052,True,1,2,False,neutral_confusion,Neutral,Positive
+455,không điểm danh .,1,0,0.979954,0.01326,0.006786,0.979954,True,1,1,False,neutral_confusion,Neutral,Negative
+1947,cứ lo tụi em không hiểu mà dạy đi dạy lại tới khi hiểu rõ vấn đề mới qua phần mới .,2,0,0.979944,0.008911,0.011144,0.979944,True,0,0,False,sarcasm_candidate,Positive,Negative
+1201,"đối với cô wzjwz32 , cô rất tận tình , giải đáp thắc mắc và hướng đến sinh viên cùng trao đổi đối với y , hoàn toàn tách biệt với sinh viên , không có hướng trao đổi mà là hướng tra khảo kiến thức sinh viên .",1,2,0.014001,0.006373,0.979626,0.979626,True,2,2,False,neutral_confusion,Neutral,Positive
+45,phần lớn chỉ là lý thuyết và bài tập .,2,0,0.97914,0.012495,0.008364,0.97914,True,1,0,False,sarcasm_candidate,Positive,Negative
+2456,cô cho làm đồ án nhóm với lại cho bài tập theo từng tuần nên sinh viên có thời gian sắp xếp để làm bài .,1,2,0.012182,0.008697,0.979121,0.979121,True,0,0,False,neutral_confusion,Neutral,Positive
+362,cô cho em 10 điểm thực hành colonlove .,1,2,0.007675,0.013223,0.979102,0.979102,True,1,2,False,neutral_confusion,Neutral,Positive
+2135,cái này vấn đề chung của cả nước mất rồi colonhihi .,1,0,0.978921,0.01299,0.008089,0.978921,True,1,0,False,neutral_confusion,Neutral,Negative
+2899,có lúc em còn cảm thấy có lỗi vì công sức của cô trên lớp như vậy mà mình lại làm biếng học bài .,1,0,0.977935,0.010087,0.011978,0.977935,True,0,0,False,neutral_confusion,Neutral,Negative
+1217,nếu yêu cầu bài tập thì có thể nộp giấy riêng cho cô .,1,0,0.977738,0.011,0.011261,0.977738,True,0,0,False,neutral_confusion,Neutral,Negative
+1654,chất lượng tốt không cần cải tiến .,2,0,0.977686,0.008135,0.014179,0.977686,True,0,2,False,sarcasm_candidate,Positive,Negative
+909,"nếu có môn học nào trong học kỳ tiếp theo mà thầy giảng dạy được , mong phòng đào tạo điều kiện cho thầy tiếp tục hướng dẫn lần sau .",2,0,0.977399,0.008399,0.014203,0.977399,True,0,2,False,sarcasm_candidate,Positive,Negative
+2073,chỉ cần khoảng 60% gần tương ứng với nội dung thi là đủ .,1,0,0.97662,0.014542,0.008838,0.97662,True,0,0,False,neutral_confusion,Neutral,Negative
+1046,giảng viên ôn tập tập trung nhiều vào một chủ đề mà qua nhiều chủ đề khác .,0,2,0.01419,0.009288,0.976522,0.976522,True,0,2,False,sarcasm_candidate,Negative,Positive
+2447,chú thích những phần cần phải tập trung .,1,0,0.976219,0.011299,0.012482,0.976219,True,0,2,False,neutral_confusion,Neutral,Negative
+2796,nghỉ sinh em bé vui vẻ nha cô .,1,2,0.012097,0.01176,0.976143,0.976143,True,2,0,False,neutral_confusion,Neutral,Positive
+647,"giảng viên trẻ , nhiệt huyết nhưng thiếu kinh nghiệm , khuyến khích sinh viên thực hành trên hackerrankdotcom .",2,0,0.976134,0.00674,0.017127,0.976134,True,0,2,False,sarcasm_candidate,Positive,Negative
+1450,thêm nhiều bài tập hay .,1,0,0.976101,0.007153,0.016746,0.976101,True,2,0,False,neutral_confusion,Neutral,Negative
+2247,đó là điều mà em ngưỡng mộ nhất .,1,2,0.010127,0.013775,0.976098,0.976098,True,1,1,False,neutral_confusion,Neutral,Positive
+1849,vì thời gian trong lớp tập trung hơn .,1,0,0.975932,0.014293,0.009775,0.975932,True,0,0,False,neutral_confusion,Neutral,Negative
+1101,không làm bài thuyết trình nhưng vẫn được nộp báo cáo .,1,0,0.975598,0.015986,0.008416,0.975598,True,1,0,False,neutral_confusion,Neutral,Negative
+938,cầu kỳ .,1,0,0.974222,0.012097,0.013681,0.974222,True,0,0,False,neutral_confusion,Neutral,Negative
+1768,có nhiều thời gian hơn để gặp giáo viên và thực hành trên lớp .,1,0,0.973326,0.00958,0.017094,0.973326,True,0,0,False,neutral_confusion,Neutral,Negative
+2264,em đóng góp cũng chỉ mong để sau này các lớp xử lý ngôn ngữ tự nhiên đông hơn và nhiều sinh viên chọn hơn .,2,0,0.973119,0.01285,0.014031,0.973119,True,0,0,False,sarcasm_candidate,Positive,Negative
+861,cần có nhiều giảng viên có phương pháp dạy như thầy wzjwz147 .,2,0,0.972875,0.00745,0.019676,0.972875,True,0,0,False,sarcasm_candidate,Positive,Negative
+2049,"bài tập thầy cho cũng đòi hỏi phải đến lớp , nghe giảng và phải hiểu thật sự mới làm được .",1,0,0.97248,0.012854,0.014666,0.97248,True,0,0,False,neutral_confusion,Neutral,Negative
+1488,nhiều bài tập về nhà .,0,2,0.011863,0.015809,0.972328,0.972328,True,1,0,False,sarcasm_candidate,Negative,Positive
+2725,chăm chú bài tập .,1,2,0.013476,0.014628,0.971895,0.971895,True,2,2,False,neutral_confusion,Neutral,Positive
+2999,dựa vào một game cơ bản để sinh viên hiểu rõ hơn .,1,0,0.970938,0.010516,0.018546,0.970938,True,0,0,False,neutral_confusion,Neutral,Negative
+1955,"em được biết đây là kỳ dạy cuối cùng của thầy nên em chúc thầy sức khỏe dồi dào , gia đình hạnh phúc .",1,2,0.015596,0.014766,0.969637,0.969637,True,0,2,False,neutral_confusion,Neutral,Positive
+585,em nghĩ như vậy sẽ tốt hơn vì họ sẽ biết được khả năng của sinh viên trong lớp tới đâu để cho bài thực hành được phù hợp với trình độ của sinh viên .,1,0,0.969418,0.014821,0.015761,0.969418,True,0,0,False,neutral_confusion,Neutral,Negative
+599,dạy kết hợp với các hoạt động liên quan đến bài học để sinh viên dễ dàng nắm và nhớ kiến thức hơn .,0,2,0.023768,0.00763,0.968602,0.968602,True,2,2,False,sarcasm_candidate,Negative,Positive
+298,đặt nhiều câu hỏi trong lúc dạy .,2,0,0.968506,0.008347,0.023147,0.968506,True,0,0,False,sarcasm_candidate,Positive,Negative
+1693,"cho sinh viên nói với bạn , giao tiếp tất cả trong lớp bằng tiếng anh .",1,2,0.017927,0.013758,0.968315,0.968315,True,1,2,False,neutral_confusion,Neutral,Positive
+871,sẽ có thông báo đi học cụ thể trên phòng máy để sửa chữa bài tập cho những ai chưa hiểu rõ cách làm .,2,0,0.96787,0.013982,0.018148,0.96787,True,0,0,False,sarcasm_candidate,Positive,Negative
+1748,được trải nghiệm thực tế sẽ giúp cho môn học thêm phần thú vị và sự thú vị đó sẽ tạp động lực cho sinh viên tự tìm hiểu sau này .,0,2,0.021298,0.011843,0.966859,0.966859,True,2,2,False,sarcasm_candidate,Negative,Positive
+1813,làm đồ án phải báo cáo mỗi 2 tuần .,2,0,0.964512,0.025194,0.010294,0.964512,True,1,0,False,sarcasm_candidate,Positive,Negative
+1641,"cô thân thiện , nhiệt tình , nhưng cô nên kể chuyện hay phà trò gì đó một chút dotdotdot hi hi .",2,0,0.964284,0.008441,0.027275,0.964284,True,2,2,False,sarcasm_candidate,Positive,Negative
+1226,cô cho bài tập về nhà và có hình thức ghi tên chép phạt nếu không làm .,0,2,0.021555,0.014164,0.964281,0.964281,True,1,0,False,sarcasm_candidate,Negative,Positive
+688,dạy full english .,0,2,0.010366,0.026849,0.962784,0.962784,True,2,0,False,sarcasm_candidate,Negative,Positive
+746,làm sao có thể tìm thấy điểm không hài lòng được .,2,0,0.960995,0.02814,0.010865,0.960995,True,1,0,False,sarcasm_candidate,Positive,Negative
+1306,"mới đầu tiên em nghĩ thầy khó tính gây áp lực cho em , thầy cho làm deadline quá trời mà những lớp khác không có , nhưng đến bây giờ em mới hiểu nhờ thầy em biết được nhiều dạng bài tập hơn , thầy thích hợp dạy môn kiến trúc máy tính , nhưng mà thầy dạy phần cứng hay hơn ấy ạ .",2,0,0.96065,0.012885,0.026465,0.96065,True,0,0,False,sarcasm_candidate,Positive,Negative
+944,hy vọng môn nào cũng như môn này thì quá tốt .,2,0,0.960171,0.015101,0.024728,0.960171,True,0,0,False,sarcasm_candidate,Positive,Negative
+3137,cô cứ bị đẹp và dễ thương thế nào ý .,2,0,0.95985,0.015575,0.024575,0.95985,True,2,2,False,sarcasm_candidate,Positive,Negative
+1411,làm được nhiều bài tập .,1,2,0.018542,0.022041,0.959417,0.959417,True,1,2,False,neutral_confusion,Neutral,Positive
+880,"phòng máy cũ , nhưng nhìn chung thì không có ảnh hưởng gì vì thầy dạy rất nhiệt tình .",1,2,0.01446,0.026675,0.958865,0.958865,True,0,2,False,neutral_confusion,Neutral,Positive
+1665,mong thầy giảng dạy ở những môn tiếp theo .,2,0,0.95552,0.00959,0.03489,0.95552,True,0,0,False,sarcasm_candidate,Positive,Negative
+2603,nhiều ví dụ .,1,2,0.012851,0.037441,0.949708,0.949708,True,2,2,False,neutral_confusion,Neutral,Positive
+3056,"dạ , cho em hỏi là trường mình là tạo sao không dùng ngôn ngữ c thay cho assembly .",1,0,0.947865,0.041748,0.010387,0.947865,True,0,0,False,neutral_confusion,Neutral,Negative
+2981,em chưa nhớ thầy là ai nữa .,1,0,0.945599,0.042263,0.012138,0.945599,True,0,0,False,neutral_confusion,Neutral,Negative
+291,sinh viên hiểu thầy mới cho về .,2,0,0.945535,0.027033,0.027432,0.945535,True,0,2,False,sarcasm_candidate,Positive,Negative
+511,có demo trực tiếp .,1,2,0.010049,0.045614,0.944337,0.944337,True,1,2,False,neutral_confusion,Neutral,Positive
+642,khi chia nhóm em không học bên nhóm của thầy này và thầy cũng rất ít lên lớp nên em không có ý kiến gì .,1,0,0.944304,0.041288,0.014409,0.944304,True,1,0,False,neutral_confusion,Neutral,Negative
+1421,với lại đặc thù sinh viên trường em nó khác cô ạ .,1,0,0.944003,0.037913,0.018084,0.944003,True,0,0,False,neutral_confusion,Neutral,Negative
+723,cho phép sinh viên chuẩn bị bài trước tiết kiệm thời gian làm thực hành .,2,0,0.942555,0.017638,0.039807,0.942555,True,0,0,False,sarcasm_candidate,Positive,Negative
+2265,cám ơn thầy wzjwz296 .,1,2,0.012002,0.047537,0.940461,0.940461,True,1,1,False,neutral_confusion,Neutral,Positive
+1518,em chỉ đăng ký học để chuyển điểm nên em không biết .,1,0,0.939878,0.050745,0.009378,0.939878,True,1,0,False,neutral_confusion,Neutral,Negative
+731,chúng em đã nghỉ khoảng 4 tuần như thế .,1,0,0.936783,0.05059,0.012627,0.936783,True,0,0,False,neutral_confusion,Neutral,Negative
+1762,giữ nguyên hình thức cũ !,1,0,0.935947,0.052622,0.011431,0.935947,True,0,0,False,neutral_confusion,Neutral,Negative
+443,có kết hợp với bài tập ví dụ .,1,2,0.015261,0.053421,0.931318,0.931318,True,1,2,False,neutral_confusion,Neutral,Positive
+1846,nói chung là không có vấn đề tiêu cực với phương pháp của cô .,1,2,0.012976,0.055789,0.931236,0.931236,True,0,0,False,neutral_confusion,Neutral,Positive
+737,có thời gian để ngủ trên lớp .,1,2,0.038966,0.030704,0.93033,0.93033,True,0,0,False,neutral_confusion,Neutral,Positive
+916,mong cô ở lâu với trường .,2,0,0.92594,0.012026,0.062034,0.92594,True,0,0,False,sarcasm_candidate,Positive,Negative
+854,em xin cám ơn !,2,1,0.042995,0.924677,0.032328,0.924677,True,1,1,False,neutral_confusion,Positive,Neutral
+2337,cho bài tập từ dễ tới khó .,1,2,0.02843,0.047403,0.924167,0.924167,True,0,0,False,neutral_confusion,Neutral,Positive
+3080,nhờ thầy wzjwz267 dạy thế nhiều sinh viên tiến bộ hơn .,2,0,0.921764,0.013486,0.06475,0.921764,True,0,0,False,sarcasm_candidate,Positive,Negative
+1719,nhiều seminar .,0,2,0.040668,0.041836,0.917496,0.917496,True,0,0,False,sarcasm_candidate,Negative,Positive
+2808,mọi thứ đều ổn .,1,2,0.015651,0.069361,0.914988,0.914988,True,1,1,False,neutral_confusion,Neutral,Positive
+2683,"bài tập thầy đưa ra cho lớp hơi khó , nhưng quá đó giúp chúng em rèn luyện tư duy thuật toán .",0,2,0.059887,0.025469,0.914643,0.914643,True,0,0,False,sarcasm_candidate,Negative,Positive
+1677,omg .,0,1,0.049695,0.91416,0.036145,0.91416,True,1,1,False,neutral_confusion,Negative,Neutral
+2886,cô dạy rất tận tình và gần gũi nhưng tại tụi em lười quá .,2,0,0.91349,0.010188,0.076323,0.91349,True,2,0,False,sarcasm_candidate,Positive,Negative
+1769,"giải thích tất cả nội dung mới , nói sơ lược về nội dung cũ .",2,0,0.912475,0.013298,0.074227,0.912475,True,0,0,False,sarcasm_candidate,Positive,Negative
+69,tính thực tế cũng cao so với việc thi lý thuyết lấy điểm .,2,0,0.912152,0.038093,0.049755,0.912152,True,1,2,False,sarcasm_candidate,Positive,Negative
+1972,thầy mở rộng giảng dạy thêm nhiều ứng dụng của các kiểu cấu trúc dữ liệu .,2,0,0.911126,0.018203,0.070671,0.911126,True,2,0,False,sarcasm_candidate,Positive,Negative
+57,đưa nhiều bài tập khó mà có lời giải cho sinh viên về nhà nghiên cứu .,2,0,0.91056,0.01466,0.07478,0.91056,True,0,0,False,sarcasm_candidate,Positive,Negative
+2217,"vui tính , tận tình chỉ dạy , nhưng nhiều nội dung giảng chưa kỹ và khó hiểu .",2,0,0.907237,0.009177,0.083587,0.907237,True,0,0,False,sarcasm_candidate,Positive,Negative
+1628,thực hành có nhiều bài tập về thực tế càng tốt !,2,0,0.905241,0.011418,0.083342,0.905241,True,2,2,False,sarcasm_candidate,Positive,Negative
+3015,định hướng từ sớm về cách tiếp cận đồ án đối với sinh viên .,0,2,0.083882,0.012984,0.903135,0.903135,True,0,2,False,sarcasm_candidate,Negative,Positive
+1741,giao bài tập về nhà để sinh viên hoàn thành và giờ sau lên bảng giải lấy điểm cộng .,2,0,0.900989,0.048031,0.050979,0.900989,True,1,2,False,sarcasm_candidate,Positive,Negative
+1511,không có điều gì không hài lòng .,2,1,0.042847,0.891403,0.06575,0.891403,True,1,1,False,neutral_confusion,Positive,Neutral
+3150,có một ít áp lực .,1,0,0.889085,0.092245,0.01867,0.889085,True,0,0,False,neutral_confusion,Neutral,Negative
+805,"không có , chỉ là do em lười học nên không tiếp thu được .",1,0,0.886343,0.099415,0.014243,0.886343,True,0,0,False,neutral_confusion,Neutral,Negative
+2677,"một số chỗ khó hiểu , nhưng nếu chăm chỉ tự học thì sẽ khắc phục được .",1,0,0.882881,0.051742,0.065377,0.882881,True,0,0,False,neutral_confusion,Neutral,Negative
+2351,thầy nói ít nhưng em hiểu nhiều hơn .,2,0,0.882289,0.048908,0.068803,0.882289,True,0,0,False,sarcasm_candidate,Positive,Negative
+1369,tâm lý học sinh !,2,1,0.035444,0.880808,0.083748,0.880808,True,2,2,False,neutral_confusion,Positive,Neutral
+690,tính thực tiễn của môn học .,1,2,0.045764,0.089035,0.8652,0.8652,True,2,2,False,neutral_confusion,Neutral,Positive
+1344,thầy dạy lý thuyết tạm ổn .,1,0,0.859764,0.054482,0.085754,0.859764,True,1,1,False,neutral_confusion,Neutral,Negative
+3165,"em có học ở một trung tâm tiếng anh ở ngoài trường , thời lượng hợp lý , không nhiều không ít khoảng 2 - 3 tiết một buổi !",1,2,0.087667,0.053329,0.859004,0.859004,True,0,2,False,neutral_confusion,Neutral,Positive
+2777,"cho thảo luận , làm seminar .",2,1,0.121913,0.829877,0.04821,0.829877,True,1,1,False,neutral_confusion,Positive,Neutral
+2317,thầy dạy rất vui nhưng đôi khi còn rất khó tính .,1,0,0.810841,0.014102,0.175057,0.810841,True,0,0,False,neutral_confusion,Neutral,Negative
+1970,mặc dù có kiến thức tốt !,1,0,0.804235,0.035163,0.160602,0.804235,True,2,2,False,neutral_confusion,Neutral,Negative
+1274,lớp buồn không có ý kiến nhiều .,0,1,0.10686,0.803594,0.089547,0.803594,True,1,0,False,neutral_confusion,Negative,Neutral
+1822,tốt rồi .,2,1,0.069278,0.799063,0.131659,0.799063,True,2,2,False,neutral_confusion,Positive,Neutral
+1505,thầy dạy tạm ổn .,1,0,0.787201,0.100768,0.112031,0.787201,True,2,1,False,neutral_confusion,Neutral,Negative
+1351,"thầy dạy hay , truyền đạt tốt , mong phòng công tác sinh viên liên hệ thầy để có phương pháp chiến lược dạy số kiến thức đó nhưng với thời gian ít hơn , chứ nếu một bài dạy trong một năm thì sinh viên thế nào chẳng giỏi .",2,0,0.784294,0.010561,0.205145,0.784294,True,0,0,False,other_error,Positive,Negative
+2461,tập trung thực hành kiến thức trọng tâm của giờ ký thuyết .,1,2,0.192463,0.023603,0.783933,0.783933,True,2,0,False,neutral_confusion,Neutral,Positive
+2690,trao đổi trên hệ thống website môn học .,2,1,0.11764,0.781096,0.101264,0.781096,True,0,1,False,neutral_confusion,Positive,Neutral
+2473,wzjwz217 là thầy nào ?,0,1,0.158102,0.778778,0.06312,0.778778,True,1,1,False,neutral_confusion,Negative,Neutral
+3044,tôi chưa gặp thầy này lần nào .,1,0,0.776395,0.186971,0.036633,0.776395,True,1,1,False,neutral_confusion,Neutral,Negative
+3078,môn học này chất lượng bình thường .,1,0,0.775964,0.104046,0.11999,0.775964,True,0,1,False,neutral_confusion,Neutral,Negative
+774,thường xuyên điểm danh .,0,1,0.149751,0.769464,0.080785,0.769464,True,1,1,False,neutral_confusion,Negative,Neutral
+1818,được nói cặp .,2,1,0.198401,0.768949,0.03265,0.768949,True,0,1,False,neutral_confusion,Positive,Neutral
+2206,cách tính điểm chi tiết .,0,1,0.039954,0.758304,0.201742,0.758304,True,2,2,False,neutral_confusion,Negative,Neutral
+1555,"thầy dạy có tâm , nhiệt tình nhưng mà nói hơi nhanh chút xíu .",1,2,0.226668,0.015829,0.757503,0.757503,True,0,0,False,neutral_confusion,Neutral,Positive
+1463,thuyết trình trước lớp bằng tiếng anh theo chủ đề .,2,1,0.081471,0.749926,0.168602,0.749926,True,1,1,False,neutral_confusion,Positive,Neutral
+364,"cô cho tài liệu học tập là một trang web , lên đó tự học và làm đồ án .",0,2,0.069145,0.181641,0.749214,0.749214,True,1,1,False,other_error,Negative,Positive
+1287,giáo trình mới .,1,0,0.747757,0.204997,0.047246,0.747757,True,0,2,False,neutral_confusion,Neutral,Negative
+1121,tiếp thu bài cũng ổn .,1,2,0.061813,0.193917,0.744269,0.744269,True,1,2,False,neutral_confusion,Neutral,Positive
+670,dạy được .,2,1,0.208578,0.721284,0.070138,0.721284,True,1,2,False,neutral_confusion,Positive,Neutral
+53,như vậy tụi em sẽ định hướng tốt hơn và tập trung vào những thứ cần thiết .,1,0,0.720183,0.089615,0.190202,0.720183,True,0,2,False,neutral_confusion,Neutral,Negative
+2950,nâng cao kiến thức .,2,0,0.715911,0.105841,0.178248,0.715911,True,2,0,False,other_error,Positive,Negative
+3066,"có thể không chữa cũng được , ai thắc mắc sẽ hỏi riêng .",0,1,0.221649,0.707286,0.071064,0.707286,True,1,0,False,neutral_confusion,Negative,Neutral
+639,"thầy dạy tận tâm , nhưng thầy thường nói đến những phần nghiên về lập trình mạng .",0,2,0.284752,0.017669,0.697579,0.697579,True,0,2,False,other_error,Negative,Positive
+795,giáo viên tâm lý .,2,1,0.033381,0.677053,0.289566,0.677053,True,2,2,False,neutral_confusion,Positive,Neutral
+91,cách dạy đổi mới .,2,0,0.670449,0.052309,0.277242,0.670449,True,1,1,False,other_error,Positive,Negative
+803,"thích nhất phần thuật toán dijktra , vì phần này nhờ cấu trúc rời rạc nên thầy giảng thì em biết .",2,0,0.668204,0.1151,0.216696,0.668204,True,0,0,False,other_error,Positive,Negative
+3151,phân bố thời gian khoảng 3 tiết .,1,0,0.653551,0.319918,0.026531,0.653551,True,0,0,False,neutral_confusion,Neutral,Negative
+845,khi được đề cập thì thầy cho đó là mục tiêu cho các bạn tự tìm hiểu nhằm phát huy tốt nhất tư duy .,1,0,0.648535,0.108117,0.243348,0.648535,True,0,0,False,neutral_confusion,Neutral,Negative
+1650,tổ chức tham quan doanh nghiệp .,2,1,0.326179,0.627807,0.046014,0.627807,True,0,2,False,neutral_confusion,Positive,Neutral
+27,cách mà cô tiếp cận với sinh viên .,1,2,0.038353,0.338105,0.623542,0.623542,True,2,2,False,neutral_confusion,Neutral,Positive
+792,đây là những ví dụ nhập môn mà các em học sinh lớp 8 - 9 khi bắt đầu được học về quy hoạch động để đi thi học sinh giỏi .,1,0,0.582657,0.303448,0.113895,0.582657,True,0,0,False,neutral_confusion,Neutral,Negative
+1056,giảng dạy theo phương pháp hoạt động nhóm .,1,2,0.080778,0.33703,0.582193,0.582193,True,1,1,False,neutral_confusion,Neutral,Positive
+6,tính điểm thi đua các nhóm .,2,1,0.392126,0.575858,0.032015,0.575858,True,1,1,False,neutral_confusion,Positive,Neutral
+3095,"ngoài thời gian cố định như trong thời khóa biểu của nhà trường , em đều cố gắng sắp xếp đi đủ .",1,2,0.276325,0.149203,0.574472,0.574472,True,0,2,False,neutral_confusion,Neutral,Positive
+1683,"có mở rộng nội dung giới thiệu về một số nền tẳng mới như doubledot blackbery , tizen nền tảng đa ứng dụng doubledot phonegap , titanium , zun .",2,0,0.573743,0.13548,0.290777,0.573743,True,0,0,False,other_error,Positive,Negative
+2937,"những bạn không chịu học và lơ là từ trước giờ vẫn qua hai môn của thầy một cách dễ dàng và thậm chí còn đạt được điểm cao , do đề cơ bản và còn được sử dụng tài liệu , laptop .",0,2,0.375037,0.055608,0.569355,0.569355,True,0,0,False,other_error,Negative,Positive
+817,rèn luyện kỹ năng làm bài tập .,2,0,0.568228,0.362602,0.06917,0.568228,True,2,2,False,other_error,Positive,Negative
+292,kỹ những chương cuối .,1,2,0.414716,0.064098,0.521187,0.521187,True,2,2,False,neutral_confusion,Neutral,Positive
+1870,lớp có 2 giảng viên hướng dẫn là cô wzjwz90 và thầy wzjwz91 .,1,2,0.103055,0.380193,0.516752,0.516752,True,2,1,False,neutral_confusion,Neutral,Positive
+429,thuyết trình thường xuyên .,0,2,0.034641,0.452316,0.513042,0.513042,True,1,1,False,other_error,Negative,Positive
+133,đề cương thực hành chi tiết .,2,1,0.031596,0.505231,0.463173,0.505231,True,0,2,False,neutral_confusion,Positive,Neutral

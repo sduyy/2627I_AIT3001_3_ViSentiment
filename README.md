@@ -69,3 +69,53 @@ Bài tập lớn môn Học sâu (AIT3001) – Đề tài 6: Phân tích cảm x
 │
 └── report/                           # Báo cáo theo template ACL (proposal, milestone, final)
 ```
+
+## Hướng dẫn cài đặt & tái tạo kết quả
+
+### 1. Cài đặt môi trường
+```bash
+pip install -r requirements.txt
+```
+> Lưu ý: Pipeline tách từ (`VnCoreNLP-1.2.jar`) yêu cầu máy đã cài đặt **Java (JRE/JDK)**.
+
+### 2. Tải dữ liệu & tiền xử lý
+```bash
+bash scripts/run_preprocess.sh
+```
+Dữ liệu sạch (`syllable`, `word`, `teencode`, `no_accent`) sẽ được sinh tại `data/processed/`.
+
+### 3. Huấn luyện các mô hình
+- **Baselines (TF-IDF + LR & BiLSTM):**
+```bash
+bash scripts/run_baselines.sh
+```
+- **Fine-tune PhoBERT (`vinai/phobert-base-v2`) trên UIT-VSFC & Multi-task ABSA trên UIT-ViSFD:**
+```bash
+# Chạy thử / debug (W&B mặc định offline):
+bash scripts/run_phobert.sh
+
+# Chạy huấn luyện chính thức có đẩy log lên W&B online (cần chạy `wandb login` trước):
+WANDB_MODE=online bash scripts/run_phobert.sh
+```
+Hoặc chạy từng thí nghiệm riêng lẻ:
+```bash
+# PhoBERT UIT-VSFC (tự nhận thiết bị cuda > mps > cpu; chỉ bật AMP trên CUDA)
+python -m src.models.phobert.train_vsfc --seg word --loss ce --eval-variants --wandb-mode online
+python -m src.models.phobert.train_vsfc --seg word --loss weighted_ce --weight-mode sqrt --eval-variants --wandb-mode online
+python -m src.models.phobert.train_vsfc --seg word --loss focal --weight-mode sqrt --eval-variants --wandb-mode online
+python -m src.models.phobert.train_vsfc --seg syllable --loss ce --eval-variants --wandb-mode online
+
+# PhoBERT Multi-task ABSA trên UIT-ViSFD (Aspect Detection BCE + Masked Sentiment CE)
+python -m src.models.phobert.train_absa --seg word --wandb-mode online
+python -m src.models.phobert.train_absa --seg teencode_word --wandb-mode online
+```
+
+### 4. Tổng hợp bảng đối sánh, biểu đồ ACL & Phân tích lỗi
+```bash
+bash scripts/reproduce_results.sh
+```
+Kết quả đầu ra:
+- Bảng đối sánh Markdown & LaTeX (`booktabs`): `outputs/metrics/comparison_summary.md`, `outputs/metrics/comparison_summary.tex`
+- Danh sách mẫu lỗi & báo cáo lỗi định tính (sarcasm, teencode, không dấu, Neutral): `outputs/metrics/error_analysis_cases.csv`, `outputs/metrics/error_analysis_report.md`
+- Biểu đồ độ phân giải cao 300 DPI (bảng màu đồng nhất toàn báo cáo): `outputs/figures/acl_*.png`
+- Notebook trực quan hóa chi tiết: `notebooks/02_error_analysis.ipynb`
