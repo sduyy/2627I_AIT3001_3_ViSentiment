@@ -15,9 +15,22 @@ import pandas as pd
 
 MODEL_DISPLAY = {
     "tfidf_lr": "TF-IDF + LR",
+    "tfidf": "TF-IDF + LR",
     "bilstm": "BiLSTM",
     "phobert": "PhoBERT-v2",
 }
+
+
+def _normalize_model_key(raw_model: str, stem: str) -> str:
+    """Chuẩn hóa định danh họ mô hình (nhận cả tfidf và tfidf_lr)."""
+    key = (raw_model or "").strip().lower()
+    if key in ("tfidf", "tfidf_lr") or stem.startswith(("tfidf_", "tfidf_lr_")):
+        return "tfidf_lr"
+    if key == "bilstm" or stem.startswith("bilstm_"):
+        return "bilstm"
+    if key == "phobert" or stem.startswith("phobert_"):
+        return "phobert"
+    return key
 
 
 def load_all_metrics(metrics_dir: Path) -> Tuple[pd.DataFrame, pd.DataFrame]:
@@ -57,11 +70,12 @@ def load_all_metrics(metrics_dir: Path) -> Tuple[pd.DataFrame, pd.DataFrame]:
         else:
             infer_str = "N/A"
 
+        model_key = _normalize_model_key(str(data.get("model", "")), json_path.stem)
         cls_rows.append(
             {
                 "run_name": json_path.stem,
-                "model": data.get("model", ""),
-                "model_label": MODEL_DISPLAY.get(data.get("model", ""), data.get("model", "")),
+                "model": model_key,
+                "model_label": MODEL_DISPLAY.get(model_key, model_key),
                 "seg": data.get("segmentation", ""),
                 "variant": data.get("variant", ""),
                 "eval_split": data.get("eval_split", "test"),

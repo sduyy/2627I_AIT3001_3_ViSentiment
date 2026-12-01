@@ -39,6 +39,28 @@ _POSITIVE_SURFACE_CUES = [
 ]
 
 
+_MODEL_PREFIX_ALIASES: Dict[str, Tuple[str, ...]] = {
+    "tfidf_lr": ("tfidf_lr", "tfidf"),
+    "tfidf": ("tfidf", "tfidf_lr"),
+    "bilstm": ("bilstm",),
+    "phobert": ("phobert",),
+}
+
+
+def _resolve_prediction_path(predictions_dir: Path, stem: str) -> Optional[Path]:
+    """Tìm file prediction CSV tương ứng với tên run (hỗ trợ cả tiền tố tfidf_ và tfidf_lr_)."""
+    candidates = [predictions_dir / f"{stem}_test.csv"]
+    if stem.startswith("tfidf_lr_"):
+        candidates.append(predictions_dir / f"tfidf_{stem[len('tfidf_lr_'):]}_test.csv")
+    elif stem.startswith("tfidf_"):
+        candidates.append(predictions_dir / f"tfidf_lr_{stem[len('tfidf_'):]}_test.csv")
+
+    for path in candidates:
+        if path.exists():
+            return path
+    return None
+
+
 def find_best_prediction_file(
     metrics_dir: Path,
     predictions_dir: Path,
@@ -46,16 +68,24 @@ def find_best_prediction_file(
     eval_split: str = "test",
 ) -> Optional[Path]:
     """Tự động tìm file prediction CSV của run có Macro-F1 cao nhất theo họ mô hình."""
+    aliases = _MODEL_PREFIX_ALIASES.get(model_prefix, (model_prefix,))
+    prefix_tuple = tuple(f"{p}_" for p in aliases)
+
     best_f1 = -1.0
     best_pred: Optional[Path] = None
 
-    for json_path in sorted(metrics_dir.glob(f"{model_prefix}_*.json")):
+    for json_path in sorted(metrics_dir.glob("*.json")):
         with open(json_path, "r", encoding="utf-8") as f:
             data = json.load(f)
         if data.get("task") == "absa" or data.get("eval_split", "test") != eval_split:
             continue
-        candidate = predictions_dir / f"{json_path.stem}_test.csv"
-        if not candidate.exists():
+
+        model_field = str(data.get("model", ""))
+        if model_field not in aliases and not json_path.stem.startswith(prefix_tuple):
+            continue
+
+        candidate = _resolve_prediction_path(predictions_dir, json_path.stem)
+        if candidate is None:
             continue
         f1_val = float(data.get("macro_f1", 0.0))
         if f1_val > best_f1:

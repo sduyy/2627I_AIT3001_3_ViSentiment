@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Mặc định chạy W&B ở chế độ offline; khi train chính thức chạy:
-#   WANDB_MODE=online bash scripts/run_phobert.sh
-WANDB_MODE="${WANDB_MODE:-offline}"
+# Mặc định bật W&B online khi chạy script huấn luyện chính thức (ghi đè mode: "offline" trong YAML).
+# Nếu muốn chạy offline để debug: WANDB_MODE=offline bash scripts/run_phobert.sh
+WANDB_MODE="${WANDB_MODE:-online}"
 
 # 1. PhoBERT-v2 trên UIT-VSFC: Ablation tách từ (word vs syllable) + teencode + không dấu
 python -m src.models.phobert.train_vsfc --seg word --loss ce --eval-variants --wandb-mode "${WANDB_MODE}"

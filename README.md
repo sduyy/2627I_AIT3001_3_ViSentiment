@@ -91,11 +91,11 @@ bash scripts/run_baselines.sh
 ```
 - **Fine-tune PhoBERT (`vinai/phobert-base-v2`) trên UIT-VSFC & Multi-task ABSA trên UIT-ViSFD:**
 ```bash
-# Chạy thử / debug (W&B mặc định offline):
+# Chạy huấn luyện chính thức trên GPU (mặc định bật W&B online; cần chạy `wandb login` trước):
 bash scripts/run_phobert.sh
 
-# Chạy huấn luyện chính thức có đẩy log lên W&B online (cần chạy `wandb login` trước):
-WANDB_MODE=online bash scripts/run_phobert.sh
+# Chạy thử / debug cục bộ không đẩy log lên W&B:
+WANDB_MODE=offline bash scripts/run_phobert.sh
 ```
 Hoặc chạy từng thí nghiệm riêng lẻ:
 ```bash
