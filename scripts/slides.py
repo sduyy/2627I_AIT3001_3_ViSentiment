@@ -163,6 +163,21 @@ def add_bullets(slide, x, y, w, h, items, font_size=11.5, space_after=6):
         r_body.font.color.rgb = C_TEXT
 
 
+def add_caption(slide, x, y, w, h, text, font_size=8.8):
+    """Chú thích nhỏ nghiêng màu xám đặt dưới bảng/biểu đồ để tránh hiểu nhầm số liệu."""
+    tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    tf = tb.text_frame
+    tf.word_wrap = True
+    tf.margin_left = tf.margin_top = tf.margin_right = tf.margin_bottom = 0
+    p = tf.paragraphs[0]
+    p.line_spacing = 1.15
+    p.text = text
+    p.font.name = FONT_NAME
+    p.font.size = Pt(font_size)
+    p.font.italic = True
+    p.font.color.rgb = C_MUTED
+
+
 def add_box(slide, x, y, w, h, text, fill_color, text_color=C_WHITE, font_size=11.5, bold=True, border_color=None):
     box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
     box.adjustments[0] = 0.08
@@ -378,7 +393,7 @@ def build_presentation():
     # Nhánh 2 (Dưới)
     add_box(s2, 6.42, 2.90, 2.65, 0.92, "Nhánh 2: Sentiment Head\nLinear(768 → 10 × 3)", C_TEAL, C_WHITE, 11, True)
     add_arrow(s2, "right", 9.15, 3.24, 0.32, 0.24, C_ORANGE)
-    add_box(s2, 9.55, 2.90, 2.95, 0.92, "Masked Softmax (Neg / Neu / Pos)\n→ Chỉ tính cho khía cạnh có mặt", C_HIGHLIGHT, C_BLUE, 10.5, True, C_BLUE)
+    add_box(s2, 9.55, 2.90, 2.95, 0.92, "Softmax (Neg / Neu / Pos)\n→ Lọc theo khía cạnh xuất hiện", C_HIGHLIGHT, C_BLUE, 10.5, True, C_BLUE)
 
     # Hai card mô tả hàm loss ở nửa dưới
     add_card(s2, 0.55, 4.58, 5.95, 2.38, "Nhánh 1: Aspect Detection (AD)", C_BLUE)
@@ -454,7 +469,7 @@ def build_presentation():
         ("Hiệu quả tương đương:", "Focal (83.85%) vs. Weighted CE (83.71%) chênh rất nhỏ trên 1 seed."),
         ("Hội tụ nhanh (5 epochs):", "Val Loss đáy tại epoch 2 rồi tăng nhẹ; chọn best Val Macro-F1 ở epoch 4."),
     ], font_size=10.6, space_after=5)
-    set_notes(s4, "Chỉ thẳng vào biểu đồ phía trên khi giải thích lý do chỉ train 5 epoch: train_loss giảm về gần 0 còn val_loss đã bắt đầu nhích lên sau epoch 2.")
+    set_notes(s4, "Nếu bị hỏi 'Val Loss tăng từ epoch 2 (~0.063) lên epoch 4 (~0.096) là overfit rồi, sao vẫn lấy epoch 4?': ở các epoch sau mô hình tự tin quá mức trên một vài mẫu khó/nhiễu nhãn nên đẩy loss tăng (overconfidence), nhưng ranh giới phân loại lớp thiểu số Neutral vẫn cải thiện rõ (Val Neutral F1 tăng từ ~64.6% lên ~69.2%), và tiêu chí chọn mô hình là Val Macro-F1.")
 
     # ------------------------------------------------------------------
     # SLIDE 5: ABLATION 2 — ĐỘ BỀN VỮNG (TEENCODE, MẤT DẤU & TÁCH TỪ)
@@ -467,7 +482,7 @@ def build_presentation():
     add_image_fit(s5, "acl_ablation_robustness.png", 0.55, 1.04, 6.75, 5.88)
 
     add_table(
-        s5, 7.50, 1.10, 5.28, 1.90,
+        s5, 7.50, 1.10, 5.28, 1.68,
         headers=["PhoBERT-v2 (CE)", "Test chuẩn", "Không dấu", "Mức tụt"],
         rows=[
             ["word (VnCoreNLP)", "82.89%", "64.98%", "-17.91%"],
@@ -477,9 +492,14 @@ def build_presentation():
         highlight_row=1,
         font_size=10.8,
     )
+    add_caption(
+        s5, 7.50, 2.84, 5.28, 0.36,
+        "* Biểu đồ trái: biến thể tốt nhất (word, Focal); Bảng trên: so sánh công bằng cùng hàm CE.",
+        font_size=8.8,
+    )
 
-    add_card(s5, 7.50, 3.24, 5.28, 3.68, "Phát hiện chính về độ bền vững", C_ORANGE)
-    add_bullets(s5, 7.68, 3.74, 4.92, 3.04, [
+    add_card(s5, 7.50, 3.28, 5.28, 3.64, "Phát hiện chính về độ bền vững", C_ORANGE)
+    add_bullets(s5, 7.68, 3.76, 4.92, 3.02, [
         ("Bền vững nhất khi mất dấu:", "PhoBERT giữ 65.0–68.7% Macro-F1, vượt xa BiLSTM (42.3%) và TF-IDF (37.9%)."),
         ("Đảo chiều Word vs. Syllable:", "Test chuẩn word thắng (82.89% > 82.51%), nhưng mất dấu syllable thắng ngược +3.68%."),
         ("Nguyên nhân:", "Mất dấu làm VnCoreNLP hỏng tách từ ghép → lệch phân phối đầu vào bản word."),
@@ -498,7 +518,7 @@ def build_presentation():
     add_image_fit(s6, "absa_f1_absa_phobert_uit_visfd_word_s42.png", 0.55, 0.98, 12.23, 3.64)
 
     add_table(
-        s6, 0.55, 4.80, 6.45, 2.12,
+        s6, 0.55, 4.80, 6.45, 1.62,
         headers=["Cấu hình ABSA", "AD Micro", "AD Macro", "Joint Micro", "Joint Macro", "Oracle F1"],
         rows=[
             ["word (VnCoreNLP)", "85.94%", "83.49%", "78.33%", "56.63%", "81.24%"],
@@ -508,6 +528,11 @@ def build_presentation():
         highlight_row=0,
         font_size=10.2,
     )
+    add_caption(
+        s6, 0.55, 6.48, 6.45, 0.48,
+        "* Joint Macro: trung bình trên 31 tổ hợp (10 khía cạnh × 3 cực tính + OTHERS); cột xanh ngọc trên biểu đồ là Joint F1 gộp theo từng khía cạnh.",
+        font_size=8.6,
+    )
 
     add_card(s6, 7.18, 4.80, 5.60, 2.12, "Phân tích khía cạnh & Teencode", C_TEAL)
     add_bullets(s6, 7.36, 5.24, 5.24, 1.60, [
@@ -515,7 +540,7 @@ def build_presentation():
         ("Khía cạnh đặc thù:", "STORAGE thấp (27 mẫu); OTHERS chỉ nhận diện (55.9%), không có cực tính."),
         ("Teencode:", "Từ điển cứng giảm nhẹ ~0.3% vì PhoBERT-v2 đã quen ngôn ngữ web."),
     ], font_size=10.2, space_after=4)
-    set_notes(s6, "Nhấn mạnh kết luận trung thực về teencode: trên dữ liệu review thực tế, từ điển luật cứng không tạo ra lợi ích dương cho PhoBERT-v2.")
+    set_notes(s6, "Giải thích sự chênh lệch Joint Macro (56.63%) vs trung bình 11 cột trên hình (~74.1%): Joint Macro trong bảng là macro-average trên toàn bộ 31 tổ hợp (10 khía cạnh x 3 cực tính + OTHERS), nơi các tổ hợp siêu hiếm như STORAGE#Neutral bị 0% kéo tụt trung bình; còn cột xanh ngọc trên biểu đồ là micro-F1 gộp 3 cực tính cho riêng từng khía cạnh. Ngoài ra nhấn mạnh từ điển teencode cứng không giúp PhoBERT-v2.")
 
     # ------------------------------------------------------------------
     # SLIDE 7: PHÂN TÍCH NHẦM LẪN (CONFUSION MATRIX)
@@ -571,7 +596,7 @@ def build_presentation():
         ("Quan sát:", "Câu khen nhẹ/mô tả ('nói dễ nghe', 'giảng dạy thực tế') bị đoán Positive (0.94)."),
         ("Kết luận:", "Phản ánh tính chủ quan giữa trung tính và tích cực nhẹ."),
     ], font_size=10.5, space_after=5)
-    set_notes(s8, "Sample 1-4 trên ảnh acl_phobert_attention.png tương ứng đúng với 2 nhóm phân tích bên phải: Sample 1-2 minh họa nhiễu nhãn gốc 2 chiều, Sample 3-4 minh họa ranh giới mờ Neutral-Positive.")
+    set_notes(s8, "Nhấn mạnh cặp ví dụ nhiễu nhãn gốc 2 chiều rất thuyết phục: Sample 1 khen rõ ràng ('dạy liên hệ thực tế, giảng dễ hiểu' -> tập trung 'dạy', 'dễ', 'hiểu', đoán Pos 0.94) nhưng nhãn gốc là Negative; ngược lại Sample 2 chê rõ ràng ('em thấy thầy giảng hơi bị buồn ngủ' -> trọng số dồn mạnh nhất vào 'buồn ngủ', đoán Neg 0.93) nhưng nhãn gốc lại là Positive. Sample 3-4 minh họa ranh giới mờ Neutral-Positive.")
 
     # ------------------------------------------------------------------
     # SLIDE 9: KẾT LUẬN, HẠN CHẾ & HƯỚNG PHÁT TRIỂN
