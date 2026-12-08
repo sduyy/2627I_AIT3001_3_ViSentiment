@@ -6,74 +6,74 @@
   "segmentation": "word",
   "seed": 42,
   "best_epoch": 6,
-  "val_joint_macro_f1": 0.542253,
+  "val_joint_macro_f1": 0.547618,
   "aspect_threshold": 0.5,
-  "aspect_micro_f1": 0.858064,
-  "aspect_macro_f1": 0.815544,
-  "joint_micro_f1": 0.78111,
-  "joint_macro_f1": 0.557489,
-  "sentiment_oracle_accuracy": 0.895418,
-  "sentiment_oracle_macro_f1": 0.810434,
+  "aspect_micro_f1": 0.859376,
+  "aspect_macro_f1": 0.834853,
+  "joint_micro_f1": 0.783317,
+  "joint_macro_f1": 0.566324,
+  "sentiment_oracle_accuracy": 0.896311,
+  "sentiment_oracle_macro_f1": 0.812379,
   "per_aspect": {
     "SCREEN": {
-      "aspect_f1": 0.832487,
-      "joint_f1": 0.758037,
+      "aspect_f1": 0.824708,
+      "joint_f1": 0.751252,
       "support": 269
     },
     "CAMERA": {
-      "aspect_f1": 0.950204,
-      "joint_f1": 0.839184,
+      "aspect_f1": 0.955738,
+      "joint_f1": 0.84918,
       "support": 588
     },
     "FEATURES": {
-      "aspect_f1": 0.87989,
-      "joint_f1": 0.789293,
+      "aspect_f1": 0.88033,
+      "joint_f1": 0.793673,
       "support": 711
     },
     "BATTERY": {
-      "aspect_f1": 0.954173,
-      "joint_f1": 0.838398,
+      "aspect_f1": 0.953253,
+      "joint_f1": 0.836627,
       "support": 1014
     },
     "PERFORMANCE": {
-      "aspect_f1": 0.875158,
-      "joint_f1": 0.784363,
+      "aspect_f1": 0.879056,
+      "joint_f1": 0.785504,
       "support": 1172
     },
     "STORAGE": {
-      "aspect_f1": 0.418605,
-      "joint_f1": 0.27907,
+      "aspect_f1": 0.622222,
+      "joint_f1": 0.355556,
       "support": 27
     },
     "DESIGN": {
-      "aspect_f1": 0.884758,
-      "joint_f1": 0.815366,
+      "aspect_f1": 0.889706,
+      "joint_f1": 0.818627,
       "support": 398
     },
     "PRICE": {
-      "aspect_f1": 0.931438,
-      "joint_f1": 0.787625,
+      "aspect_f1": 0.932218,
+      "joint_f1": 0.786611,
       "support": 569
     },
     "GENERAL": {
-      "aspect_f1": 0.833901,
+      "aspect_f1": 0.83175,
       "joint_f1": 0.799864,
       "support": 1381
     },
     "SER&ACC": {
-      "aspect_f1": 0.851064,
-      "joint_f1": 0.795417,
+      "aspect_f1": 0.855274,
+      "joint_f1": 0.809485,
       "support": 593
     },
     "OTHERS": {
-      "aspect_f1": 0.559309,
-      "joint_f1": 0.559309,
+      "aspect_f1": 0.559123,
+      "joint_f1": 0.559123,
       "support": 513
     }
   },
-  "train_time_sec": 587.054,
-  "inference_time_sec": 6.163,
-  "ms_per_sample": 2.7713,
+  "train_time_sec": 374.631,
+  "inference_time_sec": 3.46,
+  "ms_per_sample": 1.556,
   "device": "cuda",
-  "wandb_run_url": "wandb/offline-run-20261201_064305-zgebon37/files"
+  "wandb_run_url": "wandb/offline-run-20261201_142901-5m5t47mk/files"
 }

@@ -6,7 +6,7 @@
 |:------------|:---------|:-----------|----------:|---------------:|---------:|---------:|---------:|------------:|:---------------|
 | TF-IDF + LR | syllable | balanced   |     87.68 |          72.84 |    89.91 |    36.96 |    91.66 |        2.1  | N/A            |
 | BiLSTM      | syllable | phow2v     |     90.27 |          77.03 |    92.07 |    46.67 |    92.35 |       53.06 | N/A            |
-| PhoBERT-v2  | word     | focal_sqrt |     94.19 |          83.98 |    95.89 |    60.2  |    95.86 |      411.16 | 5.39s (1.70ms) |
+| PhoBERT-v2  | word     | focal_sqrt |     94.35 |          83.85 |    96.03 |    59.52 |    95.99 |      256.64 | 2.97s (0.94ms) |
 
 ## 2. Chi tiết tất cả thí nghiệm UIT-VSFC (Word vs. Syllable & Loss)
 
@@ -19,10 +19,10 @@
 | BiLSTM        | word     | phow2v           | 90.46 |      76.2  |    92.13 |    43.61 |    92.86 |     73.39 | N/A            |
 | BiLSTM        | word     | random           | 90.46 |      76.14 |    92.33 |    43.11 |    92.99 |    343.51 | N/A            |
 | BiLSTM        | syllable | random           | 90.59 |      75.93 |    92.34 |    42.74 |    92.72 |    273.75 | N/A            |
-| PhoBERT-v2    | word     | focal_sqrt       | 94.19 |      83.98 |    95.89 |    60.2  |    95.86 |    411.16 | 5.39s (1.70ms) |
-| PhoBERT-v2    | word     | weighted_ce_sqrt | 93.84 |      83.3  |    95.62 |    58.63 |    95.64 |    401.36 | 5.51s (1.74ms) |
-| PhoBERT-v2    | word     | ce               | 94.13 |      83    |    95.83 |    57.35 |    95.82 |    406.17 | 5.25s (1.66ms) |
-| PhoBERT-v2    | syllable | ce               | 92.99 |      81.64 |    94.72 |    55.29 |    94.9  |    322.95 | 5.40s (1.70ms) |
+| PhoBERT-v2    | word     | focal_sqrt       | 94.35 |      83.85 |    96.03 |    59.52 |    95.99 |    256.64 | 2.97s (0.94ms) |
+| PhoBERT-v2    | word     | weighted_ce_sqrt | 94.13 |      83.71 |    95.68 |    59.71 |    95.73 |    255.43 | 2.96s (0.94ms) |
+| PhoBERT-v2    | word     | ce               | 94.09 |      82.89 |    95.92 |    57.14 |    95.62 |    255.84 | 2.99s (0.94ms) |
+| PhoBERT-v2    | syllable | ce               | 93.49 |      82.51 |    95.1  |    57.04 |    95.38 |    256.97 | 3.01s (0.95ms) |
 | TF-IDF + LR   | syllable | balanced         | 87.68 |      72.84 |    89.91 |    36.96 |    91.66 |      2.1  | N/A            |
 | TF-IDF + LR   | word     | balanced         | 88.5  |      72.71 |    90.96 |    35.37 |    91.82 |      2.01 | N/A            |
 | TF-IDF + LR   | syllable | baseline         | 89.7  |      71.71 |    91.43 |    31.53 |    92.18 |      2.08 | N/A            |
@@ -36,10 +36,10 @@
 | BiLSTM      | syllable | phow2v_weighted  |         76.67 |             76.67 |              36.93 |           -39.74 |
 | BiLSTM      | word     | phow2v           |         76.2  |             76.2  |              36.23 |           -39.97 |
 | BiLSTM      | word     | phow2v_weighted  |         77.01 |             77.01 |              43.74 |           -33.27 |
-| PhoBERT-v2  | syllable | ce               |         81.64 |             81.64 |              66.78 |           -14.86 |
-| PhoBERT-v2  | word     | ce               |         83    |             83    |              64.24 |           -18.76 |
-| PhoBERT-v2  | word     | focal_sqrt       |         83.98 |             83.98 |              65.05 |           -18.93 |
-| PhoBERT-v2  | word     | weighted_ce_sqrt |         83.3  |             83.3  |              64.29 |           -19.01 |
+| PhoBERT-v2  | syllable | ce               |         82.51 |             82.51 |              68.66 |           -13.85 |
+| PhoBERT-v2  | word     | ce               |         82.89 |             82.89 |              64.98 |           -17.91 |
+| PhoBERT-v2  | word     | focal_sqrt       |         83.85 |             83.85 |              66.41 |           -17.44 |
+| PhoBERT-v2  | word     | weighted_ce_sqrt |         83.71 |             83.71 |              65.2  |           -18.51 |
 | TF-IDF + LR | word     | balanced         |         72.71 |             72.74 |              37.94 |           -34.77 |
 | TF-IDF + LR | word     | baseline         |         70.98 |             71    |              46.82 |           -24.16 |
 
@@ -47,5 +47,5 @@
 
 | Run                                      | Seg           |   AD Micro-F1 (%) |   AD Macro-F1 (%) |   Joint Micro-F1 (%) |   Joint Macro-F1 (%) |   Sent Oracle F1 (%) |   Train (s) | Infer (s)     |
 |:-----------------------------------------|:--------------|------------------:|------------------:|---------------------:|---------------------:|---------------------:|------------:|:--------------|
-| absa_phobert_uit_visfd_teencode_word_s42 | teencode_word |             85.95 |             82.45 |                78.25 |                56.21 |                81.11 |       591.2 | 6.41 (2.88ms) |
-| absa_phobert_uit_visfd_word_s42          | word          |             85.81 |             81.55 |                78.11 |                55.75 |                81.04 |       587.1 | 6.16 (2.77ms) |
+| absa_phobert_uit_visfd_teencode_word_s42 | teencode_word |             85.67 |             83.14 |                77.98 |                56.32 |                81    |       375   | 3.47 (1.56ms) |
+| absa_phobert_uit_visfd_word_s42          | word          |             85.94 |             83.49 |                78.33 |                56.63 |                81.24 |       374.6 | 3.46 (1.56ms) |

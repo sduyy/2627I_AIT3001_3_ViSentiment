@@ -7,19 +7,19 @@
   "variant": "focal_sqrt",
   "eval_split": "test",
   "seed": 42,
-  "best_epoch": 5,
-  "val_macro_f1": 0.872012,
+  "best_epoch": 4,
+  "val_macro_f1": 0.875004,
   "loss_type": "focal",
-  "accuracy": 0.941883,
-  "macro_f1": 0.839826,
+  "accuracy": 0.943462,
+  "macro_f1": 0.838473,
   "f1_per_class": {
-    "negative": 0.958875,
-    "neutral": 0.602007,
-    "positive": 0.958595
+    "negative": 0.960337,
+    "neutral": 0.595156,
+    "positive": 0.959925
   },
-  "train_time_sec": 411.163,
-  "inference_time_sec": 5.39,
-  "ms_per_sample": 1.7025,
+  "train_time_sec": 256.638,
+  "inference_time_sec": 2.97,
+  "ms_per_sample": 0.938,
   "device": "cuda",
-  "wandb_run_url": "wandb/offline-run-20261201_063541-diw20r9w/files"
+  "wandb_run_url": "wandb/offline-run-20261201_142420-sj8i30zi/files"
 }

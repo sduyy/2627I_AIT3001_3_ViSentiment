@@ -8,18 +8,18 @@
   "eval_split": "test_no_accent",
   "seed": 42,
   "best_epoch": 3,
-  "val_macro_f1": 0.871884,
+  "val_macro_f1": 0.868158,
   "loss_type": "weighted_ce",
-  "accuracy": 0.770373,
-  "macro_f1": 0.642878,
+  "accuracy": 0.790272,
+  "macro_f1": 0.651973,
   "f1_per_class": {
-    "negative": 0.788822,
-    "neutral": 0.303571,
-    "positive": 0.836241
+    "negative": 0.780294,
+    "neutral": 0.33758,
+    "positive": 0.838046
   },
-  "train_time_sec": 401.361,
-  "inference_time_sec": 5.408,
-  "ms_per_sample": 1.7082,
+  "train_time_sec": 255.427,
+  "inference_time_sec": 2.99,
+  "ms_per_sample": 0.9445,
   "device": "cuda",
-  "wandb_run_url": "wandb/offline-run-20261201_062827-q93co717/files"
+  "wandb_run_url": "wandb/offline-run-20261201_141941-ij98fql7/files"
 }
