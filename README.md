@@ -27,7 +27,7 @@ Bài tập lớn môn Học sâu (**AIT3001**) – Đề tài 6: Phân tích c�
 │   ├── embeddings/                   # Vector Word2Vec / PhoW2V tiếng Việt
 │   └── vncorenlp/                    # Model VnCoreNLP
 │
-├── resources/                        # Tài nguyên nhẹ dùng chung
+├── resources/                        # Tài nguyên
 │   └── teencode_dict.json            # Từ điển ánh xạ teencode về từ chuẩn
 │
 ├── notebooks/                        # Notebook khám phá và phân tích
@@ -56,25 +56,25 @@ Bài tập lớn môn Học sâu (**AIT3001**) – Đề tài 6: Phân tích c�
 │   │       └── train_absa.py         # Huấn luyện PhoBERT ABSA trên UIT-ViSFD
 │   ├── evaluation/                   # Đánh giá và phân tích kết quả
 │   │   ├── metrics.py                # Accuracy, Macro-F1, F1 từng lớp & ABSA metrics
-│   │   ├── compare_models.py         # Tổng hợp bảng đối sánh (Markdown/LaTeX) & biểu đồ
-│   │   └── error_analysis.py         # Phân tích mẫu sai, CM 1x3 & Attention Map
-│   └── utils/                        # Tiện ích dùng chung
+│   │   ├── compare_models.py         # Tổng hợp bảng so sánh & biểu đồ
+│   │   └── error_analysis.py         # Phân tích mẫu sai, CM & Attention Map
+│   └── utils/                        # Tiện ích
 │       ├── seed.py                   # Cố định random seed
 │       └── wandb_logger.py           # Ghi log thực nghiệm lên Weights & Biases
 │
 ├── scripts/                          # Script chạy pipeline và tái tạo kết quả
 │   ├── run_preprocess.sh             # Chạy tiền xử lý dữ liệu
 │   ├── run_baselines.sh              # Chạy TF-IDF + LR và BiLSTM
-│   ├── run_phobert.sh                # Chạy PhoBERT (VSFC & ABSA)
+│   ├── run_phobert.sh                # Chạy PhoBERT
 │   └── reproduce_results.sh          # Tái tạo bảng kết quả chính & phân tích lỗi
 │
 ├── outputs/                          # Kết quả thực nghiệm
 │   ├── checkpoints/                  # Trọng số mô hình (không commit)
 │   ├── predictions/                  # Kết quả dự đoán trên tập Test
-│   ├── metrics/                      # Kết quả đánh giá JSON & bảng tổng hợp
-│   └── figures/                      # Biểu đồ 300 DPI và hình minh họa
+│   ├── metrics/                      # Kết quả đánh giá & bảng tổng hợp
+│   └── figures/                      # Biểu đồ và hình minh họa
 │
-└── report/                           # Báo cáo theo template ACL & slide thuyết trình
+└── report/                           # Báo cáo & slide thuyết trình
 ```
 
 ## Hướng dẫn cài đặt & Tái lập kết quả
@@ -83,7 +83,7 @@ Bài tập lớn môn Học sâu (**AIT3001**) – Đề tài 6: Phân tích c�
 ```bash
 pip install -r requirements.txt
 ```
-> Lưu ý: Pipeline tách từ (`VnCoreNLP-1.2.jar`) yêu cầu máy đã cài **Java (JRE/JDK)** và đường dẫn thư mục dự án không chứa dấu cách.
+> Lưu ý: Pipeline tách từ (`VnCoreNLP-1.2.jar`) yêu cầu máy cài **Java (JRE/JDK)**
 
 ### 2. Tải dữ liệu & tiền xử lý
 ```bash
@@ -92,19 +92,19 @@ bash scripts/run_preprocess.sh
 Dữ liệu sạch (`syllable`, `word`, `teencode`, `no_accent`) sẽ được xuất tại `data/processed/`.
 
 ### 3. Huấn luyện các mô hình
-- **Baselines (`TF-IDF + LR` & `BiLSTM`):**
+- **Baselines `TF-IDF + LR` & `BiLSTM`:**
 ```bash
 bash scripts/run_baselines.sh
 ```
-- **Fine-tune `PhoBERT-base-v2` (UIT-VSFC) & `Multi-task ABSA` (UIT-ViSFD):**
+- **Fine-tune `PhoBERT-base-v2` & `Multi-task ABSA`:**
 ```bash
-# Chạy huấn luyện chính thức trên GPU (mặc định bật W&B online; cần chạy `wandb login` trước):
+# Chạy huấn luyện chính thức (mặc định W&B online; cần chạy `wandb login`):
 bash scripts/run_phobert.sh
 
 # Chạy thử / debug cục bộ (W&B offline):
 WANDB_MODE=offline bash scripts/run_phobert.sh
 ```
-Hoặc chạy từng thí nghiệm riêng lẻ (tự nhận thiết bị `cuda > mps > cpu`, chỉ bật AMP trên CUDA):
+Hoặc chạy từng thí nghiệm riêng:
 ```bash
 # PhoBERT UIT-VSFC
 python -m src.models.phobert.train_vsfc --seg word --loss ce --eval-variants --wandb-mode online
@@ -117,12 +117,12 @@ python -m src.models.phobert.train_absa --seg word --wandb-mode online
 python -m src.models.phobert.train_absa --seg teencode_word --wandb-mode online
 ```
 
-### 4. Tái tạo bảng đối sánh, biểu đồ & phân tích lỗi
+### 4. Tái tạo bảng so sánh, biểu đồ & phân tích lỗi
 ```bash
 bash scripts/reproduce_results.sh
 ```
 Đầu ra chính:
-- Bảng đối sánh Markdown & LaTeX: `outputs/metrics/comparison_summary.md`, `outputs/metrics/comparison_summary.tex`
+- Bảng so sánh: `outputs/metrics/comparison_summary.md`, `outputs/metrics/comparison_summary.tex`
 - Báo cáo lỗi định tính & mẫu lỗi: `outputs/metrics/error_analysis_report.md`, `outputs/metrics/error_analysis_cases.csv`
-- Biểu đồ 300 DPI: `outputs/figures/acl_*.png`
-- Notebook trực quan hóa: `notebooks/02_error_analysis.ipynb`
+- Biểu đồ: `outputs/figures/acl_*.png`
+- Notebook trực quan: `notebooks/02_error_analysis.ipynb`

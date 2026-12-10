@@ -9,7 +9,7 @@ data:
 model:
   pretrained_name: "vinai/phobert-base-v2"
   dropout: 0.2
-  pooling: "cls"            # "cls" hoặc "mean"
+  pooling: "cls"            # "cls", "mean"
 
 training:
   batch_size: 32
@@ -19,8 +19,8 @@ training:
   warmup_ratio: 0.1
   grad_clip: 1.0
   patience: 2
-  loss_type: "ce"           # "ce", "weighted_ce", hoặc "focal"
-  class_weight_mode: "sqrt" # "sqrt" hoặc "inverse"
+  loss_type: "ce"           # "ce", "weighted_ce", "focal"
+  class_weight_mode: "sqrt" # "sqrt", "inverse"
   focal_gamma: 2.0
   num_workers: 0
 

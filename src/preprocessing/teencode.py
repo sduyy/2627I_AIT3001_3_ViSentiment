@@ -1,72 +1,51 @@
-"""Chuẩn hóa teencode, từ viết tắt và ký tự lặp kéo dài trong văn bản tiếng Việt."""
-
-from __future__ import annotations
-
 import json
 import re
-from pathlib import Path
-from typing import Dict
 
-# Khớp từ 3 ký tự chữ cái giống nhau liên tiếp trở lên (không ảnh hưởng số và dấu "_")
-_ELONGATED_PATTERN = re.compile(r"([^\W\d_])\1{2,}")
-# Tách token chữ/số (không gồm "_") để chỉ thay thế đúng ranh giới từ
-_TOKEN_SPLIT_PATTERN = re.compile(r"([^\W_]+)")
-# Tránh rút gọn chuỗi cười "kkk", "kkkk" thành "k" rồi ánh xạ nhầm thành "không"
-_LAUGH_K_PATTERN = re.compile(r"^k{3,}$")
+_ELONGATED_RE = re.compile(r"([^\W\d_])\1{2,}")
+_TOKEN_SPLIT_RE = re.compile(r"([^\W_]+)")
+_LAUGH_K_RE = re.compile(r"^k{3,}$")
 
 
-def load_teencode_dict(path: str | Path = "resources/teencode_dict.json") -> Dict[str, str]:
-    """Đọc từ điển ánh xạ teencode từ file JSON và chuẩn hóa key về chữ thường."""
+def load_teencode_dict(path="resources/teencode_dict.json"):
     with open(path, "r", encoding="utf-8") as f:
-        raw_dict = json.load(f)
-    return {str(k).strip().lower(): str(v).strip() for k, v in raw_dict.items()}
+        raw = json.load(f)
+    return {str(k).strip().lower(): str(v).strip() for k, v in raw.items()}
 
 
-def reduce_elongated_chars(text: str) -> str:
-    """Rút gọn các ký tự chữ cái lặp liên tiếp từ 3 lần trở lên (vd: đẹpppp -> đẹp)."""
+def reduce_elongated_chars(text):
     if not isinstance(text, str):
         return "" if text is None else str(text)
-    return _ELONGATED_PATTERN.sub(r"\1", text)
+    return _ELONGATED_RE.sub(r"\1", text)
 
 
-def normalize_teencode(
-    text: str,
-    teencode_dict: Dict[str, str] | None = None,
-    reduce_elongation: bool = True,
-) -> str:
-    """Chuẩn hóa teencode và ký tự kéo dài theo đúng ranh giới từ."""
+def normalize_teencode(text, teencode_dict=None, reduce_elongation=True):
     if not isinstance(text, str):
         return "" if text is None else str(text)
 
     mapping = teencode_dict or {}
-    parts = _TOKEN_SPLIT_PATTERN.split(text)
+    parts = _TOKEN_SPLIT_RE.split(text)
 
-    normalized_parts = []
-    for idx, part in enumerate(parts):
-        # Các phần tử ở vị trí lẻ là token chữ/số; vị trí chẵn là khoảng trắng/dấu câu
-        if idx % 2 == 0 or not part:
-            normalized_parts.append(part)
+    out = []
+    for i, part in enumerate(parts):
+        if i % 2 == 0 or not part:
+            out.append(part)
             continue
 
-        token_lower = part.lower()
-        if token_lower in mapping:
-            replacement = mapping[token_lower]
-            normalized_parts.append(
-                replacement.capitalize() if part.istitle() else replacement
-            )
+        low = part.lower()
+        if low in mapping:
+            repl = mapping[low]
+            out.append(repl.capitalize() if part.istitle() else repl)
             continue
 
-        candidate = part
-        if reduce_elongation and not _LAUGH_K_PATTERN.fullmatch(token_lower):
-            candidate = reduce_elongated_chars(part)
+        cand = part
+        if reduce_elongation and not _LAUGH_K_RE.fullmatch(low):
+            cand = reduce_elongated_chars(part)
 
-        cand_lower = candidate.lower()
-        if cand_lower in mapping:
-            replacement = mapping[cand_lower]
-            normalized_parts.append(
-                replacement.capitalize() if candidate.istitle() else replacement
-            )
+        cand_low = cand.lower()
+        if cand_low in mapping:
+            repl = mapping[cand_low]
+            out.append(repl.capitalize() if cand.istitle() else repl)
         else:
-            normalized_parts.append(candidate)
+            out.append(cand)
 
-    return " ".join("".join(normalized_parts).split())
+    return " ".join("".join(out).split())
