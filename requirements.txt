@@ -17,5 +17,3 @@ transformers>=4.36.0
 sentencepiece
 accelerate
 wandb
-python-pptx
-pillow
