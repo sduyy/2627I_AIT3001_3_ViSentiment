@@ -4,7 +4,7 @@ seed: 42
 data:
   dataset: "uit_visfd"
   processed_dir: "data/processed/uit_visfd"
-  max_len: 192              # EDA UIT-ViSFD P99=107 từ; 192 token BPE nằm trong giới hạn 256 của PhoBERT
+  max_len: 192
 
 model:
   pretrained_name: "vinai/phobert-base-v2"

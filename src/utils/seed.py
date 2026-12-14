@@ -1,15 +1,10 @@
-"""Tiện ích cố định random seed giúp tái lập kết quả thực nghiệm."""
-
-from __future__ import annotations
-
 import os
 import random
 
 import numpy as np
 
 
-def set_seed(seed: int = 42) -> None:
-    """Cố định seed cho Python, NumPy và PyTorch (CPU/CUDA nếu có)."""
+def set_seed(seed=42):
     os.environ["PYTHONHASHSEED"] = str(seed)
     random.seed(seed)
     np.random.seed(seed)

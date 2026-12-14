@@ -1,13 +1,8 @@
-"""Xây dựng từ điển và tải/nạp Pretrained Word Embedding tiếng Việt (PhoW2V / FastText)."""
-
-from __future__ import annotations
-
 import json
 import os
 import zipfile
 from collections import Counter
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Tuple
 
 import numpy as np
 import requests
@@ -32,8 +27,7 @@ PHOW2V_SOURCES = {
 }
 
 
-def download_phow2v(save_dir: str | Path = "data/embeddings", level: str = "both") -> List[Path]:
-    """Tải và giải nén PhoW2V 300d từ mirror Google Drive chính thức của VinAI."""
+def download_phow2v(save_dir="data/embeddings", level="both"):
     out_dir = Path(save_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -43,33 +37,29 @@ def download_phow2v(save_dir: str | Path = "data/embeddings", level: str = "both
     if level in ("both", "word", "words"):
         targets.append(("words_300d", out_dir / "word2vec_vi_words_300dims.txt"))
 
-    saved_paths: List[Path] = []
+    saved = []
     for key, txt_path in targets:
         if txt_path.exists() and txt_path.stat().st_size > 0:
-            print(f"[PhoW2V] Đã có sẵn: {txt_path}")
-            saved_paths.append(txt_path)
+            print("found:", txt_path)
+            saved.append(txt_path)
             continue
 
-        src_info = PHOW2V_SOURCES[key]
+        src = PHOW2V_SOURCES[key]
         zip_path = out_dir / f"{txt_path.stem}.zip"
         tmp_zip = zip_path.with_suffix(".zip.tmp")
 
         try:
             import gdown
 
-            print(f"[PhoW2V] Đang tải {zip_path.name} từ Google Drive mirror chính thức...")
-            gdown.download(id=src_info["gdrive_id"], output=str(tmp_zip), quiet=False)
-        except Exception as exc:
-            print(f"[PhoW2V] gdown thất bại ({exc}), thử tải từ {src_info['url']}...")
-            with requests.get(src_info["url"], stream=True, timeout=180) as resp:
+            print("downloading", zip_path.name)
+            gdown.download(id=src["gdrive_id"], output=str(tmp_zip), quiet=False)
+        except Exception as e:
+            print(f"gdown failed ({e}), trying {src['url']}")
+            with requests.get(src["url"], stream=True, timeout=180) as resp:
                 resp.raise_for_status()
                 total = int(resp.headers.get("content-length", 0))
                 with open(tmp_zip, "wb") as f, tqdm(
-                    total=total,
-                    unit="B",
-                    unit_scale=True,
-                    unit_divisor=1024,
-                    desc=f"Downloading {txt_path.stem}",
+                    total=total, unit="B", unit_scale=True, unit_divisor=1024, desc=txt_path.stem
                 ) as pbar:
                     for chunk in resp.iter_content(chunk_size=1024 * 256):
                         if chunk:
@@ -77,89 +67,74 @@ def download_phow2v(save_dir: str | Path = "data/embeddings", level: str = "both
                             pbar.update(len(chunk))
 
         if not tmp_zip.exists() or tmp_zip.stat().st_size == 0:
-            raise RuntimeError(f"Không tải được file {zip_path.name}")
+            raise RuntimeError(f"Failed to download {zip_path.name}")
         os.replace(tmp_zip, zip_path)
 
-        print(f"[PhoW2V] Đang giải nén {zip_path.name} ...")
         with zipfile.ZipFile(zip_path, "r") as zf:
             members = [m for m in zf.namelist() if m.endswith(".txt") and not m.startswith("__MACOSX")]
             if not members:
-                raise FileNotFoundError(f"Không tìm thấy file .txt trong {zip_path}")
-            member_name = members[0]
-            info = zf.getinfo(member_name)
-            with zf.open(member_name) as src, open(txt_path, "wb") as dst, tqdm(
-                total=info.file_size,
-                unit="B",
-                unit_scale=True,
-                unit_divisor=1024,
-                desc=f"Extracting {txt_path.name}",
+                raise FileNotFoundError(f"No .txt file inside {zip_path}")
+            info = zf.getinfo(members[0])
+            with zf.open(members[0]) as src_f, open(txt_path, "wb") as dst_f, tqdm(
+                total=info.file_size, unit="B", unit_scale=True, unit_divisor=1024, desc=f"Extracting {txt_path.name}"
             ) as pbar:
                 while True:
-                    chunk = src.read(1024 * 1024)
+                    chunk = src_f.read(1024 * 1024)
                     if not chunk:
                         break
-                    dst.write(chunk)
+                    dst_f.write(chunk)
                     pbar.update(len(chunk))
 
         zip_path.unlink(missing_ok=True)
-        print(f"[PhoW2V] Hoàn tất: {txt_path}")
-        saved_paths.append(txt_path)
+        saved.append(txt_path)
 
-    return saved_paths
+    return saved
 
 
 class Vocabulary:
-    """Ánh xạ token <-> chỉ số nguyên phục vụ huấn luyện BiLSTM."""
+    def __init__(self, token2idx=None):
+        self.token2idx = {PAD_TOKEN: PAD_IDX, UNK_TOKEN: UNK_IDX} if token2idx is None else dict(token2idx)
+        self.idx2token = {idx: tok for tok, idx in self.token2idx.items()}
 
-    def __init__(self, token2idx: Dict[str, int] | None = None) -> None:
-        if token2idx is None:
-            self.token2idx: Dict[str, int] = {PAD_TOKEN: PAD_IDX, UNK_TOKEN: UNK_IDX}
-        else:
-            self.token2idx = dict(token2idx)
-        self.idx2token: Dict[int, str] = {idx: tok for tok, idx in self.token2idx.items()}
-
-    def __len__(self) -> int:
+    def __len__(self):
         return len(self.token2idx)
 
     @classmethod
-    def build_from_texts(cls, texts: Iterable[str], min_freq: int = 1) -> "Vocabulary":
-        """Xây dựng từ điển từ tập văn bản huấn luyện."""
-        counter: Counter[str] = Counter()
+    def build_from_texts(cls, texts, min_freq=1):
+        counts = Counter()
         for text in texts:
-            counter.update(str(text).split())
+            counts.update(str(text).split())
 
         vocab = cls()
-        for token, freq in counter.most_common():
-            if freq >= min_freq and token not in vocab.token2idx:
+        for tok, freq in counts.most_common():
+            if freq >= min_freq and tok not in vocab.token2idx:
                 idx = len(vocab.token2idx)
-                vocab.token2idx[token] = idx
-                vocab.idx2token[idx] = token
+                vocab.token2idx[tok] = idx
+                vocab.idx2token[idx] = tok
         return vocab
 
-    def encode(self, text: str, max_len: int = 64) -> List[int]:
-        """Chuyển câu đã tách token theo khoảng trắng thành chuỗi chỉ số."""
-        tokens = str(text).split()[:max_len]
-        if not tokens:
+    def encode(self, text, max_len=64):
+        toks = str(text).split()[:max_len]
+        if not toks:
             return [UNK_IDX]
-        return [self.token2idx.get(tok, UNK_IDX) for tok in tokens]
+        return [self.token2idx.get(t, UNK_IDX) for t in toks]
 
-    def save(self, path: str | Path) -> None:
-        out_path = Path(path)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(out_path, "w", encoding="utf-8") as f:
+    def save(self, path):
+        p = Path(path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
             json.dump(self.token2idx, f, ensure_ascii=False, indent=2)
 
     @classmethod
-    def load(cls, path: str | Path) -> "Vocabulary":
+    def load(cls, path):
         with open(path, "r", encoding="utf-8") as f:
             return cls(json.load(f))
 
 
-def _old_to_new_tone_variants(token: str) -> List[str]:
-    """Sinh thêm biến thể dấu kiểu mới/cũ (ví dụ: hòa <-> hoà, thủy <-> thuỷ) để tăng độ phủ."""
-    variants = [token]
+def _old_to_new_tone_variants(tok):
+    variants = [tok]
     new_style = (
-        token.replace("òa", "oà")
+        tok.replace("òa", "oà")
         .replace("óa", "oá")
         .replace("ỏa", "oả")
         .replace("õa", "oã")
@@ -175,119 +150,90 @@ def _old_to_new_tone_variants(token: str) -> List[str]:
         .replace("ũy", "uỹ")
         .replace("ụy", "uỵ")
     )
-    if new_style != token:
+    if new_style != tok:
         variants.append(new_style)
-    old_style = normalize_tone_placement(token)
+    old_style = normalize_tone_placement(tok)
     if old_style not in variants:
         variants.append(old_style)
     return variants
 
 
-def load_pretrained_embeddings(
-    vocab: Vocabulary,
-    vec_path: str | Path,
-    embed_dim: int = 300,
-    seed: int = 42,
-) -> Tuple[np.ndarray, Dict[str, Any]]:
-    """Nạp vector tiền huấn luyện (.txt/.vec) theo tập từ vựng hiện có để tiết kiệm RAM."""
+def load_pretrained_embeddings(vocab, vec_path, embed_dim=300, seed=42):
     path = Path(vec_path)
     if not path.exists():
-        raise FileNotFoundError(
-            f"Không tìm thấy file embedding: {path}. Hãy tải PhoW2V về {path.parent} trước."
-        )
+        raise FileNotFoundError(f"Embedding file not found: {path}")
 
-    # Ánh xạ mọi biến thể dấu/từ thành phần cần tìm trong file vector
-    needed_words: Dict[str, List[int]] = {}
-    compound_parts_needed: set[str] = set()
+    targets = set()
     for tok, idx in vocab.token2idx.items():
         if idx in (PAD_IDX, UNK_IDX):
             continue
-        for var in _old_to_new_tone_variants(tok):
-            needed_words.setdefault(var, []).append(idx)
+        targets.update(_old_to_new_tone_variants(tok))
         if "_" in tok:
             for part in tok.split("_"):
                 if part:
-                    for var in _old_to_new_tone_variants(part):
-                        compound_parts_needed.add(var)
+                    targets.update(_old_to_new_tone_variants(part))
 
-    found_vectors: Dict[str, np.ndarray] = {}
-    all_targets = set(needed_words.keys()) | compound_parts_needed
-
+    found = {}
     with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        first_line = f.readline().strip().split()
-        total_lines = None
-        if len(first_line) == 2 and first_line[0].isdigit() and first_line[1].isdigit():
-            total_lines = int(first_line[0])
-            file_dim = int(first_line[1])
-            if file_dim != embed_dim:
-                raise ValueError(f"Chiều embedding không khớp: {file_dim} != {embed_dim}")
+        header = f.readline().strip().split()
+        total = None
+        if len(header) == 2 and header[0].isdigit() and header[1].isdigit():
+            total = int(header[0])
+            if int(header[1]) != embed_dim:
+                raise ValueError(f"Embedding dim mismatch: {header[1]} != {embed_dim}")
         else:
             f.seek(0)
 
-        pbar = tqdm(
-            f,
-            total=total_lines,
-            desc=f"Loading {path.name}",
-            unit="vec",
-            mininterval=0.5,
-        )
-        for line in pbar:
+        for line in tqdm(f, total=total, desc=f"Loading {path.name}", unit="vec", mininterval=0.5):
             parts = line.rstrip().split(" ")
             if len(parts) <= embed_dim:
                 continue
-            word = parts[0]
-            if word in all_targets and word not in found_vectors:
+            w = parts[0]
+            if w in targets and w not in found:
                 vec = np.asarray(parts[1 : 1 + embed_dim], dtype=np.float32)
                 if vec.shape[0] == embed_dim:
-                    found_vectors[word] = vec
+                    found[w] = vec
 
-    # Khởi tạo ma trận embedding (dùng độ lệch chuẩn của vector tìm được cho OOV)
     rng = np.random.default_rng(seed)
-    if found_vectors:
-        sample_mat = np.stack(list(found_vectors.values()), axis=0)
-        std = float(np.std(sample_mat))
-    else:
-        std = 0.05
+    std = float(np.std(np.stack(list(found.values()), axis=0))) if found else 0.05
+    mat = rng.normal(0.0, std, size=(len(vocab), embed_dim)).astype(np.float32)
+    mat[PAD_IDX] = 0.0
 
-    matrix = rng.normal(0.0, std, size=(len(vocab), embed_dim)).astype(np.float32)
-    matrix[PAD_IDX] = np.zeros(embed_dim, dtype=np.float32)
-
-    direct_hits = 0
-    fallback_hits = 0
+    direct, fallback = 0, 0
     for tok, idx in vocab.token2idx.items():
         if idx in (PAD_IDX, UNK_IDX):
             continue
 
-        matched_vec = None
+        vec = None
         for var in _old_to_new_tone_variants(tok):
-            if var in found_vectors:
-                matched_vec = found_vectors[var]
-                direct_hits += 1
+            if var in found:
+                vec = found[var]
+                direct += 1
                 break
 
-        if matched_vec is None and "_" in tok:
-            sub_vecs = []
+        if vec is None and "_" in tok:
+            sub = []
             for part in tok.split("_"):
                 for var in _old_to_new_tone_variants(part):
-                    if var in found_vectors:
-                        sub_vecs.append(found_vectors[var])
+                    if var in found:
+                        sub.append(found[var])
                         break
-            if sub_vecs:
-                matched_vec = np.mean(sub_vecs, axis=0).astype(np.float32)
-                fallback_hits += 1
+            if sub:
+                vec = np.mean(sub, axis=0).astype(np.float32)
+                fallback += 1
 
-        if matched_vec is not None:
-            matrix[idx] = matched_vec
+        if vec is not None:
+            mat[idx] = vec
 
-    vocab_non_special = max(1, len(vocab) - 2)
-    total_covered = direct_hits + fallback_hits
+    n_tok = max(1, len(vocab) - 2)
+    covered = direct + fallback
     stats = {
         "vocab_size": len(vocab),
-        "non_special_tokens": vocab_non_special,
-        "direct_hits": direct_hits,
-        "compound_fallback_hits": fallback_hits,
-        "total_covered": total_covered,
-        "oov_count": vocab_non_special - total_covered,
-        "coverage_pct": round(total_covered / vocab_non_special * 100.0, 2),
+        "non_special_tokens": n_tok,
+        "direct_hits": direct,
+        "compound_fallback_hits": fallback,
+        "total_covered": covered,
+        "oov_count": n_tok - covered,
+        "coverage_pct": round(covered / n_tok * 100.0, 2),
     }
-    return matrix, stats
+    return mat, stats

@@ -7,10 +7,8 @@ SAVE_DIR = "./data"
 os.makedirs(SAVE_DIR, exist_ok=True)
 
 def stat_uit_vsfc():
-    print("1. Đang tải và thống kê UIT-VSFC...")
+    print("UIT-VSFC:")
     ds = load_dataset("uitnlp/vietnamese_students_feedback")
-    
-    label_map = {0: "Negative", 1: "Neutral", 2: "Positive"}
     stats = []
     
     for split in ["train", "validation", "test"]:
@@ -33,7 +31,7 @@ def stat_uit_vsfc():
 
 
 def stat_uit_visfd():
-    print("2. Đang tải và thống kê UIT-ViSFD...")
+    print("UIT-ViSFD:")
     ds = load_dataset("visolex/ViSFD")
     
     stats = []
@@ -53,7 +51,7 @@ def stat_uit_visfd():
 
 
 def stat_vlsp_sentiment():
-    print("3. Đang tải và thống kê VLSP Sentiment (VLSP 2018 ABSA Restaurant)...")
+    print("VLSP 2018 ABSA:")
     ds = load_dataset("visolex/VLSP2018-ABSA-Restaurant")
     
     stats = []
@@ -74,4 +72,4 @@ if __name__ == "__main__":
     stat_uit_vsfc()
     stat_uit_visfd()
     stat_vlsp_sentiment()
-    print(f"\nToàn bộ dữ liệu CSV đã được lưu tại: {os.path.abspath(SAVE_DIR)}")
+    print("\nsaved:", os.path.abspath(SAVE_DIR))
