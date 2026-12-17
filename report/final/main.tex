@@ -1,0 +1,565 @@
+% Biên dịch bằng XeLaTeX hoặc LuaLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX)
+\documentclass[11pt]{article}
+
+% Template ACL chính thức (chế độ final không ẩn danh theo yêu cầu bài tập lớn)
+\usepackage[final]{acl}
+
+% Hỗ trợ tiếng Việt chuẩn Unicode (Overleaf dùng TeX Gyre Termes; Windows dùng Times New Roman)
+\usepackage{fontspec}
+\IfFontExistsTF{TeX Gyre Termes}{%
+  \setmainfont{TeX Gyre Termes}
+  \setsansfont{TeX Gyre Heros}
+  \setmonofont{TeX Gyre Cursor}
+}{%
+  \setmainfont{Times New Roman}
+  \setsansfont{Arial}
+  \setmonofont{Consolas}
+}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}{../../outputs/figures/}}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+% Việt hóa nhãn hình và bảng cho thống nhất với văn bản
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\definecolor{aclNavy}{HTML}{003B71}
+\definecolor{aclSlate}{HTML}{334155}
+\definecolor{aclLight}{HTML}{EEF4FA}
+\definecolor{aclSoft}{HTML}{F8FAFC}
+
+\title{Phân tích cảm xúc tiếng Việt: Từ cấp câu đến cấp khía cạnh}
+
+\author{
+  Nguyễn Cảnh Hào (MSSV: 24022319)\qquad Nguyễn Sơn Duy (MSSV: 24022313) \\
+  Viện Trí tuệ nhân tạo, Trường Đại học Công nghệ -- ĐHQGHN \\
+  \texttt{\{24022319, 24022313\}@vnu.edu.vn} \\
+  \url{https://github.com/sduyy/2627I_AIT3001_3_ViSentiment}
+}
+
+\begin{document}
+\maketitle
+
+% ==============================================================================
+% ABSTRACT (150-250 từ)
+% ==============================================================================
+\begin{abstract}
+Phân tích cảm xúc văn bản tiếng Việt đối mặt với nhiều thách thức đặc thù như từ ghép đa âm tiết, mất cân bằng nặng ở lớp \textit{Neutral}, teencode và văn bản không dấu. Trong nghiên cứu này, chúng tôi thực hiện đối sánh có kiểm soát ba thế hệ mô hình trên bộ dữ liệu UIT-VSFC (16,175 mẫu): TF-IDF + Logistic Regression, mạng BiLSTM hai tầng kết hợp word embedding PhoW2V 300 chiều, và fine-tuning PhoBERT-base-v2 với Weighted Cross-Entropy và Focal Loss. Đồng thời, chúng tôi mở rộng sang bài toán phân tích cảm xúc theo khía cạnh đa nhiệm (Multi-task ABSA) sử dụng chung một encoder trên bộ dữ liệu UIT-ViSFD (11,122 mẫu). Trên tập Test UIT-VSFC, Macro-F1 tăng từ 72.84\% (TF-IDF + LR) lên 77.03\% (BiLSTM + PhoW2V) và đạt \textbf{83.85\%} với PhoBERT-v2 Focal Loss, nâng Neutral-F1 thêm 22.56 điểm phần trăm lên 59.52\%. Trên UIT-ViSFD, mô hình Multi-task ABSA đạt 85.94\% AD Micro-F1 và 78.33\% Joint Micro-F1 với tốc độ inference 1.56\,ms/mẫu. Các thí nghiệm ablation và phân tích Attention Map còn chỉ ra hiện tượng đảo chiều giữa word-level và syllable-level khi văn bản mất dấu, cùng tình trạng nhiễu nhãn gốc hai chiều trong dữ liệu.
+\end{abstract}
+
+% ==============================================================================
+% 1. INTRODUCTION
+% ==============================================================================
+\section{Giới thiệu}
+\label{sec:intro}
+
+Phân tích cảm xúc (Sentiment Analysis) là bài toán nền tảng trong xử lý ngôn ngữ tự nhiên (NLP), cho phép tự động xác định sắc thái tình cảm trong phản hồi giáo dục, đánh giá sản phẩm và bình luận mạng xã hội \citep{pang2002thumbs}. Với tiếng Việt, việc xây dựng mô hình ổn định gặp bốn thách thức chính. Thứ nhất, ranh giới từ không trùng với khoảng trắng do tỷ lệ từ ghép đa âm tiết cao (ví dụ: \emph{``giảng viên''}, \emph{``nhiệt tình''}). Thứ hai, dữ liệu thực tế thường mất cân bằng nghiêm trọng, trong đó lớp \textit{Neutral} chiếm tỷ lệ rất nhỏ và có ranh giới ngữ nghĩa mơ hồ. Thứ ba, văn bản người dùng thường chứa teencode, ký tự kéo dài và gõ không dấu. Thứ tư, nhiều bình luận thương mại điện tử đề cập đồng thời nhiều khía cạnh với cảm xúc trái ngược, đòi hỏi phân tích tinh mịn hơn cấp câu.
+
+Để giải quyết có hệ thống các vấn đề trên, chúng tôi xây dựng quy trình thực nghiệm thống nhất từ phân loại cảm xúc cấp câu trên UIT-VSFC \citep{nguyen2018uit} đến Multi-task ABSA trên UIT-ViSFD \citep{phan2021uit}. Đóng góp chính của báo cáo gồm:
+\begin{enumerate}
+    \item Xây dựng pipeline tiền xử lý chuẩn hóa tiếng Việt tạo bốn biến thể đầu vào (syllable, word, teencode và no-accent) kèm kiểm chứng toàn vẹn dữ liệu trên UIT-VSFC và UIT-ViSFD.
+    \item Đối sánh có kiểm soát 15 cấu hình thuộc ba thế hệ mô hình trên UIT-VSFC, làm rõ tác động của word segmentation, pretrained embedding và hàm loss cho lớp thiểu số.
+    \item Thiết kế kiến trúc Multi-task ABSA dùng chung một encoder PhoBERT-base-v2 trên UIT-ViSFD, dự đoán đồng thời 11 khía cạnh và 3 cực tính trong một lượt forward.
+    \item Thực hiện ablation về độ bền vững (robustness) cùng phân tích lỗi định tính bằng Attention Map, phát hiện hiện tượng đảo chiều word--syllable khi mất dấu và nhiễu nhãn gốc hai chiều.
+\end{enumerate}
+
+% ==============================================================================
+% 2. RELATED WORK
+% ==============================================================================
+\section{Nghiên cứu liên quan}
+\label{sec:related}
+
+\paragraph{Mô hình tuyến tính và mạng hồi quy.}
+Các phương pháp cổ điển biểu diễn văn bản bằng Bag-of-Words hoặc TF-IDF kết hợp $n$-gram và huấn luyện bộ phân loại tuyến tính như Logistic Regression hay SVM \citep{pang2002thumbs}. Hướng tiếp cận này nhẹ và dễ diễn giải nhưng bỏ qua trật tự từ và khó xử lý cấu trúc phủ định dài. Để khắc phục, các pretrained word embedding như Word2Vec \citep{mikolov2013efficient} và FastText \citep{bojanowski2017enriching} thường được kết hợp với mạng BiLSTM \citep{hochreiter1997long} nhằm nắm bắt ngữ cảnh tuần tự hai chiều.
+
+\paragraph{Pretrained Language Models cho tiếng Việt.}
+Kiến trúc Transformer dựa trên cơ chế Self-Attention \citep{vaswani2017attention} cùng các mô hình tiền huấn luyện hai chiều như BERT \citep{devlin2019bert} và RoBERTa \citep{liu2019roberta} đã nâng cao vượt trội hiệu năng phân loại văn bản. Đối với tiếng Việt, \citet{nguyen2020phobert} giới thiệu PhoBERT và bộ word embedding PhoW2V được pretrain trên văn bản đã tách từ bằng VnCoreNLP \citep{vu2018vncorenlp}. Nhờ subword BPE và biểu diễn ngữ cảnh sâu, PhoBERT khắc phục hiệu quả hạn chế Out-of-Vocabulary (OOV) của các mô hình tĩnh.
+
+\paragraph{Bộ dữ liệu chuẩn và bài toán mất cân bằng lớp.}
+Trong NLP tiếng Việt, UIT-VSFC \citep{nguyen2018uit} là benchmark phổ biến cho phân loại cảm xúc phản hồi sinh viên theo 3 lớp, trong khi UIT-ViSFD \citep{phan2021uit} tập trung vào bài toán ABSA trên bình luận điện thoại. Do lớp \textit{Neutral} và một số khía cạnh xuất hiện rất ít, Cross-Entropy chuẩn dễ thiên lệch về lớp đa số; các kỹ thuật class weighting và Focal Loss \citep{lin2017focal} thường được áp dụng để tăng cường tín hiệu học cho các mẫu khó.
+
+% ==============================================================================
+% 3. METHOD
+% ==============================================================================
+\section{Phương pháp}
+\label{sec:method}
+
+Hình~\ref{fig:arch} mô tả tổng quan quy trình tiền xử lý, ba thế hệ mô hình phân loại cấp câu và kiến trúc mở rộng Multi-task ABSA.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[
+    box/.style={rectangle, rounded corners=4pt, draw=aclNavy, thick, fill=aclSoft, align=center, font=\small, inner sep=6pt, minimum height=0.95cm},
+    darkbox/.style={box, fill=aclNavy, text=white, font=\small\bfseries},
+    outbox/.style={box, fill=aclLight, draw=aclNavy, minimum width=3.55cm, minimum height=1.05cm},
+    stage/.style={font=\footnotesize\bfseries, text=aclSlate},
+    arrow/.style={-{Latex[length=2.3mm]}, thick, draw=aclSlate, rounded corners=3pt}
+]
+% Column 1: Input
+\node[box, minimum width=2.7cm] (raw) {\textbf{Văn bản thô}\\{\footnotesize UIT-VSFC / UIT-ViSFD}};
+
+% Column 2: Preprocessing
+\node[box, fill=aclLight, right=0.85cm of raw, minimum width=3.1cm] (prep) {\textbf{Tiền xử lý TV}\\{\footnotesize Chuẩn hóa \& Tách từ}};
+
+% Column 3: 3 Model Generations
+\node[box, right=1.05cm of prep, minimum width=3.9cm] (m2) {\textbf{BiLSTM + PhoW2V}\\{\footnotesize Mạng hồi quy hai chiều}};
+\node[box, above=0.42cm of m2, minimum width=3.9cm] (m1) {\textbf{TF-IDF + LogReg}\\{\footnotesize Mô hình tuyến tính}};
+\node[darkbox, below=0.42cm of m2, minimum width=3.9cm] (m3) {PhoBERT-base-v2\\{\footnotesize\normalfont Pretrained Transformer}};
+
+% Column 4: Task Outputs
+\node[outbox, right=1.15cm of m1, yshift=-0.52cm] (o_sent) {\textbf{Cảm xúc cấp câu}\\{\footnotesize Neg / Neu / Pos}};
+\node[outbox, right=1.15cm of m3] (o_absa) {\textbf{Multi-task ABSA}\\{\footnotesize 11 khía cạnh \& Cực tính}};
+
+% Stage titles
+\node[stage, above=0.35cm of m1] (s3) {3. Mô hình hóa};
+\node[stage] at (raw |- s3) {1. Đầu vào};
+\node[stage] at (prep |- s3) {2. Tiền xử lý};
+\node[stage] at (o_sent |- s3) {4. Đầu ra};
+
+% Arrows
+\draw[arrow] (raw) -- (prep);
+\draw[arrow] (prep.east) -- ++(0.45,0) |- (m1.west);
+\draw[arrow] (prep.east) -- (m2.west);
+\draw[arrow] (prep.east) -- ++(0.45,0) |- (m3.west);
+
+\draw[arrow] (m1.east) -- ++(0.45,0) |- ([yshift=6pt]o_sent.west);
+\draw[arrow] (m2.east) -- ++(0.45,0) |- (o_sent.west);
+\draw[arrow] (m3.east) -- ++(0.45,0) |- ([yshift=-6pt]o_sent.west);
+\draw[arrow] (m3.east) -- (o_absa.west);
+\end{tikzpicture}%
+}
+\caption{Tổng quan pipeline tiền xử lý, ba thế hệ mô hình phân loại cảm xúc cấp câu (UIT-VSFC) và nhánh mở rộng Multi-task ABSA (UIT-ViSFD).}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Định nghĩa bài toán}
+Cho một câu đầu vào $X = (w_1, w_2, \dots, w_n)$, trong đó mỗi $w_i$ là một token ở mức syllable hoặc word sau tách từ. Chúng tôi giải quyết hai nhiệm vụ:
+\begin{itemize}
+    \item \textbf{Phân loại cảm xúc cấp câu:} Học ánh xạ từ $X$ sang một nhãn cảm xúc $y \in \{\textit{Negative}, \textit{Neutral}, \textit{Positive}\}$ trên bộ dữ liệu UIT-VSFC.
+    \item \textbf{Multi-task ABSA:} Dự đoán đồng thời tập khía cạnh xuất hiện $A \subseteq \mathcal{A}$ ($|\mathcal{A}| = 11$, gồm 10 khía cạnh có cực tính và nhãn \textit{Others}) cùng cực tính $s_a \in \{\textit{Negative}, \textit{Neutral}, \textit{Positive}\}$ cho từng khía cạnh $a \in A \setminus \{\textit{Others}\}$ trên bộ UIT-ViSFD.
+\end{itemize}
+
+\subsection{Tiền xử lý văn bản tiếng Việt}
+Mỗi văn bản được chuẩn hóa qua hai bước nhằm đảm bảo điều kiện so sánh công bằng giữa các mô hình.
+
+\paragraph{Chuẩn hóa cơ bản.}
+Văn bản được ép về chuẩn Unicode NFC (khắc phục 331 mẫu không chuẩn trong UIT-ViSFD) và loại bỏ ký tự điều khiển ẩn. Dấu thanh trên các âm tiết mở được thống nhất theo kiểu mới (\emph{oà $\rightarrow$ òa}, \emph{oè $\rightarrow$ òe}, \emph{uỳ $\rightarrow$ ùy}) kèm điều kiện biên regex để không biến đổi nhầm âm tiết đóng (\emph{``toàn''}, \emph{``loát''}) hay âm đầu \emph{``qu-''} (\emph{``quý''}). Các dấu câu cảm xúc (\emph{!}, \emph{?}) và token đặc thù của UIT-VSFC được giữ nguyên.
+
+\paragraph{Bốn biến thể đầu vào.}
+Từ văn bản đã làm sạch, chúng tôi tạo bốn biến thể để đối chứng: (i) \emph{syllable} giữ nguyên từng tiếng rời và chuyển chữ thường; (ii) \emph{word} giữ nguyên chữ hoa/thường khi chạy batch word segmentation bằng VnCoreNLP (dùng mốc ranh giới để khớp 1--1 từng câu) rồi mới chuyển chữ thường; (iii) \emph{teencode} áp dụng từ điển 62 từ viết tắt phổ biến (như \emph{ko/k $\rightarrow$ không}, \emph{đc $\rightarrow$ được}, \emph{tgdd $\rightarrow$ thế giới di động}) và rút gọn ký tự kéo dài từ 3 ký tự trở lên trước khi tách từ; và (iv) \emph{no-accent} ánh xạ \emph{đ $\rightarrow$ d} và lọc toàn bộ dấu thanh trên tập Test để đo robustness.
+
+\subsection{Các mô hình phân loại cảm xúc cấp câu}
+
+\paragraph{TF-IDF + Logistic Regression.}
+Mỗi câu được biểu diễn bằng vector TF-IDF kết hợp 1--2 gram, giữ nguyên từ ghép nối gạch dưới và dấu câu cảm xúc, dùng sublinear TF ($1 + \ln(\text{tf})$), chuẩn hóa L2 và lọc từ quá hiếm hoặc quá phổ biến (tối đa 30,000 features). Bộ phân loại Logistic Regression đa lớp tối ưu Cross-Entropy có L2 regularization:
+\begin{equation}
+\mathcal{L}_{\text{LR}}(W, \mathbf{b}) = -\sum_{i=1}^{N} \alpha_{y_i} \ln P(y_i \mid \mathbf{x}_i) + \frac{1}{2C}\|W\|_F^2,
+\end{equation}
+trong đó hệ số $C \in \{0.5, 1.0, 2.0, 5.0, 10.0\}$ được chọn trên tập Val, còn trọng số lớp đối chứng giữa baseline ($\alpha_c = 1$) và balanced ($\alpha_c = N / 3N_c$).
+
+\paragraph{BiLSTM + PhoW2V.}
+Mạng BiLSTM hai tầng được tự cài đặt bằng PyTorch nhận chuỗi token ID dài tối đa 64 kèm độ dài thực để thực hiện dynamic padding theo từng batch. Lớp embedding ánh xạ mỗi token sang vector 300 chiều theo ba chế độ: random init, nạp pretrained PhoW2V 300d cho phép fine-tune, và freeze PhoW2V. Khi nạp PhoW2V, hệ thống đối khớp cả kiểu dấu cũ/mới và lấy trung bình embedding các tiếng thành phần nếu từ ghép chưa có sẵn, đạt độ phủ 86.69\% ở syllable-level và 91.27\% ở word-level.
+
+Chuỗi embedding qua Dropout ($p = 0.3$) và cơ chế packed sequence trước khi đi qua BiLSTM hai tầng (128 hidden units mỗi chiều, inter-layer dropout 0.3) để bỏ qua hoàn toàn vị trí padding. Hai hidden state cuối ở tầng trên cùng theo chiều xuôi ($\overrightarrow{\mathbf{h}}_L^{(2)}$) và chiều ngược ($\overleftarrow{\mathbf{h}}_1^{(2)}$) được nối ghép thành vector câu $\mathbf{z} \in \mathbb{R}^{256}$, qua Dropout ($0.3$) và lớp Linear dự đoán 3 lớp.
+
+\paragraph{Fine-tuning PhoBERT-base-v2.}
+Chúng tôi fine-tune PhoBERT-base-v2 (135M tham số, kiến trúc RoBERTa 12 tầng) \citep{nguyen2020phobert}. Vector đại diện đầu câu $\mathbf{h}_{\texttt{<s>}} \in \mathbb{R}^{768}$ đi qua Dropout ($0.2$) và một lớp Linear phân loại 3 lớp cảm xúc.
+
+\paragraph{Hàm loss cho lớp Neutral thiểu số.}
+Do lớp \textit{Neutral} chỉ chiếm 4.01\% tập Train UIT-VSFC, ngoài Cross-Entropy chuẩn (CE), chúng tôi khảo sát hai chiến lược:
+\begin{enumerate}
+    \item \textbf{Weighted Cross-Entropy (sqrt):} Làm mượt trọng số nghịch đảo tần suất bằng căn bậc hai và chuẩn hóa trung bình bằng 1 nhằm tránh tụt Precision quá mạnh:
+    \begin{equation}
+        w_c = \frac{\sqrt{N / (3N_c)}}{\frac{1}{3}\sum_{j=0}^{2}\sqrt{N / (3N_j)}}.
+    \end{equation}
+    Trên tập Train UIT-VSFC, công thức cho bộ trọng số $[0.557,\ 1.901,\ 0.542]$, nhấn mạnh lớp \textit{Neutral} cao hơn khoảng 3.4 lần.
+    \item \textbf{Multi-class Focal Loss ($\gamma = 2.0$):} Kết hợp trọng số $w_c$ với hệ số điều biến $(1 - p_t)^\gamma$ \citep{lin2017focal} để giảm trọng số các mẫu dễ và dồn gradient vào các mẫu ranh giới khó:
+    \begin{equation}
+        \mathcal{L}_{\text{Focal}} = -w_{y_i}\,(1 - p_{i, y_i})^\gamma \ln(p_{i, y_i}).
+    \end{equation}
+\end{enumerate}
+
+\subsection{Kiến trúc mở rộng Multi-task ABSA}
+Thay vì huấn luyện 11 mô hình tách biệt trên UIT-ViSFD, chúng tôi thiết kế một mô hình đa nhiệm dùng chung encoder PhoBERT-base-v2 để trích xuất $\mathbf{h}_{\texttt{<s>}} \in \mathbb{R}^{768}$, sau đó rẽ hai classification head song song:
+\begin{itemize}
+    \item \textbf{Aspect Detection (AD) head:} Lớp Linear $768 \rightarrow 11$ kết hợp Sigmoid (ngưỡng $\tau = 0.5$) dự đoán sự xuất hiện của 10 khía cạnh có cực tính cùng nhãn \textit{Others}, tối ưu bằng Binary Cross-Entropy với positive weight giới hạn ở $\min(N_{\text{neg}}/N_{\text{pos}}, 5.0)$ để hỗ trợ khía cạnh hiếm.
+    \item \textbf{Aspect Sentiment head:} Lớp Linear $768 \rightarrow 10 \times 3$ dự đoán phân phối Softmax 3 cực tính cho 10 khía cạnh (loại \textit{Others} vì không mang sắc thái), tối ưu bằng Masked Cross-Entropy chỉ tính loss trên những khía cạnh xuất hiện trong nhãn thật.
+\end{itemize}
+Hàm mục tiêu tổng là $\mathcal{L}_{\text{ABSA}} = \mathcal{L}_{\text{AD}} + \mathcal{L}_{\text{Sent}}$.
+
+\subsection{Phạm vi tự cài đặt và Tài nguyên sử dụng}
+Để đảm bảo tính minh bạch, Bảng~\ref{tab:scope} phân định rõ các thành phần do nhóm tự thiết kế cài đặt và các thư viện, pretrained model sử dụng lại có trích dẫn. Toàn bộ mã nguồn và cấu hình tái lập kết quả được công khai trên GitHub.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{5.25cm}}
+\toprule
+\textbf{Phân loại} & \textbf{Thành phần cụ thể} \\
+\midrule
+Tự cài đặt & Pipeline tiền xử lý tiếng Việt (NFC, dấu thanh, 62 từ teencode, no-accent, batch word segmentation và kiểm chứng dữ liệu); kiến trúc BiLSTM 2 tầng, Vocabulary, bộ nạp PhoW2V có fallback, dynamic padding và vòng train PyTorch; Focal Loss, sqrt class weighting, kiến trúc Multi-task ABSA 2 nhánh; hệ thống đối sánh, error analysis và trích xuất Attention Map. \\
+\midrule
+Thư viện \& Pretrained & Scikit-learn \citep{pedregosa2011scikit}, PyTorch \citep{paszke2019pytorch}, HuggingFace Transformers \citep{wolf2020transformers}, VnCoreNLP \citep{vu2018vncorenlp}, PhoW2V và PhoBERT-base-v2 \citep{nguyen2020phobert}. \\
+\bottomrule
+\end{tabular}
+\caption{Phân định giữa mã nguồn tự cài đặt và thư viện, pretrained model sử dụng trong nghiên cứu.}
+\label{tab:scope}
+\end{table}
+
+% ==============================================================================
+% 4. EXPERIMENTAL SETUPS
+% ==============================================================================
+\section{Thiết lập thực nghiệm}
+\label{sec:setup}
+
+\subsection{Bộ dữ liệu}
+Bảng~\ref{tab:datasets} tóm tắt quy mô hai bộ dữ liệu sau tiền xử lý. Chúng tôi giữ nguyên phân chia Train/Val/Test gốc và kiểm tra tự động xác nhận không có mẫu rỗng hay trùng lặp giữa các tập. Trên UIT-VSFC, độ dài trung bình (P99) là 11.2 (42) ở word-level và 14.3 (52) ở syllable-level, tỷ lệ từ ghép đạt 27.6\%; lớp \textit{Neutral} chỉ chiếm 4.01\% (458 mẫu) ở Train và 5.27\% (167 mẫu) ở Test. Trên UIT-ViSFD, bình luận dài hơn đáng kể (trung bình 35.8 từ, P99 = 107) và xuất hiện nhiều teencode.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Bộ dữ liệu} & \textbf{Tổng} & \textbf{Train/Val/Test} & \textbf{P99} & \textbf{Bài toán} \\
+\midrule
+UIT-VSFC & 16,175 & 11,426/1,583/3,166 & 42 & 3 lớp \\
+UIT-ViSFD & 11,122 & 7,786/1,112/2,224 & 107 & ABSA \\
+\bottomrule
+\end{tabular}
+\caption{Thống kê hai bộ dữ liệu thực nghiệm sau tiền xử lý (P99 tính ở word-level trên tập Train).}
+\label{tab:datasets}
+\end{table}
+
+\subsection{Độ đo đánh giá}
+Với phân loại cấp câu trên UIT-VSFC, chúng tôi báo cáo Accuracy, F1 từng lớp và chọn Macro-F1 làm thước đo chính nhằm phản ánh công bằng lớp thiểu số \textit{Neutral}. Với Multi-task ABSA trên UIT-ViSFD, chúng tôi đánh giá ba nhóm chỉ số: Aspect Detection (AD Micro-F1 và Macro-F1), Joint Micro/Macro-F1 (yêu cầu đúng đồng thời cả khía cạnh và cực tính trên 31 tổ hợp gồm $10 \times 3$ cặp và nhãn \textit{Others}), và Sentiment Oracle Macro-F1 (đo riêng chất lượng phân loại cực tính trên các khía cạnh dự đoán đúng).
+
+\subsection{Cấu hình huấn luyện và Phần cứng}
+Mọi thực nghiệm cố định random seed bằng 42 và ghi log qua Weights \& Biases. Mô hình TF-IDF + LR chạy trên CPU trong khoảng 2 giây mỗi cấu hình. Các mô hình học sâu huấn luyện trên một GPU NVIDIA GeForce RTX 4050 (6GB VRAM) với bộ tối ưu AdamW \citep{loshchilov2019decoupled}:
+\begin{itemize}
+    \item \textbf{BiLSTM:} Max length 64, batch size 64, learning rate $10^{-3}$, weight decay $10^{-4}$, gradient clipping 1.0, tối đa 20 epoch với early stopping (patience = 5) theo Val Macro-F1.
+    \item \textbf{PhoBERT-v2 (UIT-VSFC):} Max length 128, batch size 32, learning rate $2\times 10^{-5}$, linear warmup 10\%, mixed precision FP16 trong 5 epoch (patience = 2). Thời gian train khoảng 256 giây; inference 3,166 mẫu Test trong 2.97 giây (0.94\,ms/mẫu).
+    \item \textbf{PhoBERT Multi-task ABSA (UIT-ViSFD):} Max length 192 (bao phủ P99 sau BPE), batch size 16, learning rate $2\times 10^{-5}$, 6 epoch. Thời gian train khoảng 375 giây; inference 2,224 mẫu Test trong 3.46 giây (1.56\,ms/mẫu).
+\end{itemize}
+Chi tiết đầy đủ các hyperparameter được liệt kê trong Phụ lục~\ref{app:hyperparams}.
+
+% ==============================================================================
+% 5. RESULTS AND ANALYSIS
+% ==============================================================================
+\section{Kết quả và Phân tích}
+\label{sec:results}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lllcccccc}
+\toprule
+\textbf{Mô hình} & \textbf{Level} & \textbf{Cấu hình} & \textbf{Acc (\%)} & \textbf{Macro-F1 (\%)} & \textbf{F1-Neg} & \textbf{F1-Neu} & \textbf{F1-Pos} & \textbf{Train (s)} \\
+\midrule
+TF-IDF + LR & Word & Baseline & 89.80 & 70.98 & 91.78 & 28.96 & 92.20 & 1.82 \\
+TF-IDF + LR & Syllable & Baseline & 89.70 & 71.71 & 91.43 & 31.53 & 92.18 & 2.08 \\
+TF-IDF + LR & Word & Balanced & 88.50 & 72.71 & 90.96 & 35.37 & 91.82 & 2.01 \\
+TF-IDF + LR & Syllable & Balanced & 87.68 & \textbf{72.84} & 89.91 & 36.96 & 91.66 & 2.10 \\
+\midrule
+BiLSTM & Syllable & Random init & 90.59 & 75.93 & 92.34 & 42.74 & 92.72 & 273.75 \\
+BiLSTM & Word & Random init & 90.46 & 76.14 & 92.33 & 43.11 & 92.99 & 343.51 \\
+BiLSTM & Word & PhoW2V (fine-tune) & 90.46 & 76.20 & 92.13 & 43.61 & 92.86 & 73.39 \\
+BiLSTM & Syllable & PhoW2V + W-CE (sqrt) & 89.73 & 76.67 & 91.56 & 46.10 & 92.34 & 76.98 \\
+BiLSTM & Word & PhoW2V (freeze) & 90.56 & 76.90 & 92.34 & 45.49 & 92.87 & 77.78 \\
+BiLSTM & Word & PhoW2V + W-CE (sqrt) & 89.83 & 77.01 & 92.01 & 46.47 & 92.55 & 48.77 \\
+BiLSTM & Syllable & PhoW2V (fine-tune) & 90.27 & \textbf{77.03} & 92.07 & 46.67 & 92.35 & 53.06 \\
+\midrule
+PhoBERT-v2 & Syllable & Standard CE & 93.49 & 82.51 & 95.10 & 57.04 & 95.38 & 256.97 \\
+PhoBERT-v2 & Word & Standard CE & 94.09 & 82.89 & 95.92 & 57.14 & 95.62 & 255.84 \\
+PhoBERT-v2 & Word & Weighted CE (sqrt) & 94.13 & 83.71 & 95.68 & \textbf{59.71} & 95.73 & 255.43 \\
+PhoBERT-v2 & Word & Focal Loss (sqrt) & \textbf{94.35} & \textbf{83.85} & \textbf{96.03} & 59.52 & \textbf{95.99} & 256.64 \\
+\bottomrule
+\end{tabular}
+\caption{Kết quả 15 cấu hình thuộc ba thế hệ mô hình trên tập Test UIT-VSFC (3,166 mẫu). Giá trị in đậm là kết quả cao nhất theo từng họ mô hình và toàn cục.}
+\label{tab:main_vsfc}
+\end{table*}
+
+\subsection{Đối sánh ba thế hệ mô hình trên UIT-VSFC}
+Bảng~\ref{tab:main_vsfc} và Hình~\ref{fig:model_cmp} trình bày kết quả đối sánh trên tập Test UIT-VSFC. Từ kết quả thu được, chúng tôi rút ra bốn nhận xét chính:
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{acl_model_comparison.png}
+\caption{So sánh Accuracy, Macro-F1 và Neutral-F1 giữa cấu hình tốt nhất của ba thế hệ mô hình trên UIT-VSFC.}
+\label{fig:model_cmp}
+\end{figure}
+
+\textbf{1. Bước tiến rõ rệt qua từng thế hệ kiến trúc:}
+Macro-F1 tăng ổn định từ 72.84\% ở TF-IDF + LR lên 77.03\% ở BiLSTM + PhoW2V (+4.19\%) và đạt 83.85\% với PhoBERT-v2 Focal Loss (+11.01\% so với TF-IDF + LR và +6.82\% so với BiLSTM). Chênh lệch lớn nhất nằm ở lớp thiểu số \textit{Neutral}: F1 tăng từ 36.96\% (TF-IDF + LR) lên 46.67\% (BiLSTM) nhờ nắm bắt trật tự từ, và đạt 59.52\%--59.71\% ở PhoBERT-v2 nhờ biểu diễn ngữ cảnh động từ Self-Attention.
+
+\textbf{2. PhoW2V giúp BiLSTM hội tụ nhanh hơn 4--5 lần:}
+So với random init, pretrained word embedding PhoW2V không chỉ tăng Macro-F1 thêm 0.9--1.1 điểm phần trăm mà còn rút ngắn thời gian train từ 274--344 giây xuống còn 49--78 giây (hội tụ tốt nhất quanh epoch 6).
+
+\textbf{3. Tác động trái chiều của word segmentation theo kiến trúc:}
+Trên TF-IDF và BiLSTM, đầu vào syllable-level đạt Macro-F1 nhỉnh hơn word-level (72.84\% so với 72.71\% ở TF-IDF balanced; 77.03\% so với 76.20\% ở BiLSTM fine-tune PhoW2V). Thống kê vocabulary cho thấy từ điển word-level trên tập Train (3,655 từ) lớn hơn 45.7\% so với syllable-level (2,509 tiếng), làm tỷ lệ OOV trên tập Test tăng gấp đôi từ 0.65\% (293 token) lên 1.34\% (474 token). Khi một từ ghép mang sắc thái rõ như \emph{``miên\_man''}, \emph{``vòng\_vo''} hay \emph{``phớt\_lờ''} vắng mặt trong Train, BiLSTM đưa cả từ về \texttt{<UNK>} và mất tín hiệu cảm xúc. Đồng thời, với chỉ 458 mẫu \textit{Neutral}, việc fine-tune tự do bảng embedding word-level dễ gây overfitting; bằng chứng là khi freeze PhoW2V, Macro-F1 của BiLSTM word-level tăng từ 76.20\% lên 76.90\%, gần như xóa bỏ khoảng cách với syllable-level.
+
+Ngược lại, trên PhoBERT-v2 (cùng Standard CE), word-level vượt syllable-level ở cả Accuracy (94.09\% so với 93.49\%) lẫn Macro-F1 (82.89\% so với 82.51\%). Do PhoBERT dùng subword BPE nên không gặp lỗi \texttt{<UNK>}, và đầu vào tách từ VnCoreNLP khớp hoàn toàn với phân phối pretrain của mô hình.
+
+\textbf{4. Hiệu quả của hàm loss trên lớp thiểu số:}
+Bật class weighting (balanced) trên TF-IDF giúp đẩy Neutral Recall từ 19.2\% lên 34.7\% (40.7\% ở syllable-level) và tăng Macro-F1 thêm 1.73\%, dù giảm khoảng 1.3\% Accuracy. Trên BiLSTM word-level, Weighted CE (sqrt) nâng Neutral Recall lên 47.3\% và tăng Macro-F1 lên 77.01\%. Đặc biệt trên PhoBERT-v2, cả Weighted CE (sqrt) (83.71\%) và Focal Loss (83.85\%) đều tăng Neutral-F1 thêm 2.38--2.57\% so với Standard CE mà không làm giảm Accuracy (thậm chí tăng từ 94.09\% lên 94.35\%).
+
+\subsection{Kết quả Multi-task ABSA trên UIT-ViSFD}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{absa_f1_absa_phobert_uit_visfd_word_s42.png}
+\caption{Hiệu năng Aspect Detection F1 và Joint F1 theo từng khía cạnh của mô hình Multi-task ABSA trên UIT-ViSFD Test.}
+\label{fig:absa_f1}
+\end{figure*}
+
+Bảng~\ref{tab:absa} và Hình~\ref{fig:absa_f1} trình bày kết quả Multi-task ABSA trên tập Test UIT-ViSFD (2,224 mẫu). Mô hình word-level đạt 85.94\% AD Micro-F1, 78.33\% Joint Micro-F1 và 81.24\% Sentiment Oracle Macro-F1. Các khía cạnh phổ biến như \textit{Camera} (95.6\% AD / 84.9\% Joint), \textit{Battery} (95.3\% / 83.7\%) và \textit{Price} (93.2\% / 78.7\%) đạt hiệu năng rất cao. Ngược lại, khía cạnh hiếm \textit{Storage} (chỉ có 27 mẫu Test) mới đạt 35.6\% Joint F1 và kéo Joint Macro-F1 trung bình trên toàn bộ 31 tổ hợp xuống 56.63\% (chi tiết từng khía cạnh xem Phụ lục~\ref{app:absa_detail}).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Biến thể} & \textbf{AD Mic} & \textbf{AD Mac} & \textbf{Jt Mic} & \textbf{Jt Mac} & \textbf{Oracle} \\
+\midrule
+Word & \textbf{85.94} & \textbf{83.49} & \textbf{78.33} & \textbf{56.63} & \textbf{81.24} \\
+Teencode & 85.67 & 83.14 & 77.98 & 56.32 & 81.00 \\
+\bottomrule
+\end{tabular}
+\caption{Kết quả Multi-task ABSA (\%) trên UIT-ViSFD Test (2,224 mẫu). \emph{AD}: Aspect Detection; \emph{Jt}: Joint; \emph{Oracle}: Sentiment Oracle Macro-F1.}
+\label{tab:absa}
+\end{table}
+
+Việc áp dụng từ điển teencode tĩnh làm giảm nhẹ toàn bộ chỉ số khoảng 0.3\%. Điều này cho thấy PhoBERT-v2 đã thích nghi tốt với ngôn ngữ mạng xã hội trong giai đoạn pretrain, trong khi quy tắc thay thế cứng đôi lúc làm mất sắc thái ngữ cảnh ở các từ viết tắt đa nghĩa.
+
+\subsection{Robustness với Teencode và Văn bản Không dấu}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Mô hình (Cấu hình)} & \textbf{Level} & \textbf{Chuẩn} & \textbf{No-acc.} & \textbf{$\Delta$} \\
+\midrule
+TF-IDF (Baseline) & Word & 70.98 & 46.82 & -24.16 \\
+TF-IDF (Balanced) & Word & 72.71 & 37.94 & -34.77 \\
+BiLSTM (PhoW2V) & Word & 76.20 & 36.23 & -39.97 \\
+BiLSTM (PhoW2V) & Syllable & 77.03 & 42.27 & -34.76 \\
+BiLSTM (W-CE) & Word & 77.01 & 43.74 & -33.27 \\
+\midrule
+PhoBERT-v2 (CE) & Word & 82.89 & 64.98 & -17.91 \\
+PhoBERT-v2 (Focal) & Word & \textbf{83.85} & 66.41 & -17.44 \\
+PhoBERT-v2 (CE) & Syllable & 82.51 & \textbf{68.66} & \textbf{-13.85} \\
+\bottomrule
+\end{tabular}
+\caption{Đánh giá robustness (Macro-F1, \%) giữa tập Test chuẩn và tập Test no-accent trên UIT-VSFC. Với tập Test chuẩn hóa teencode, kết quả gần như không đổi ($\Delta \le 0.03\%$).}
+\label{tab:robustness}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{acl_ablation_robustness.png}
+\caption{Độ bền vững Macro-F1 của cấu hình tốt nhất mỗi họ mô hình khi chuẩn hóa teencode và khi lược bỏ dấu thanh.}
+\label{fig:robustness}
+\end{figure}
+
+Bảng~\ref{tab:robustness} và Hình~\ref{fig:robustness} chỉ ra hai kết luận quan trọng về robustness:
+\begin{enumerate}
+    \item \textbf{Chênh lệch khả năng chịu nhiễu:} Trên tập Test no-accent, TF-IDF và BiLSTM suy giảm mạnh 24--40 điểm phần trăm do phần lớn từ không dấu rơi vào OOV. Trong khi đó, PhoBERT-v2 vẫn duy trì Macro-F1 ở mức 65.0\%--68.7\% nhờ subword BPE và suy luận theo ngữ cảnh.
+    \item \textbf{Hiện tượng đảo chiều word và syllable:} Cùng hàm CE trên PhoBERT-v2, word-level thắng syllable-level trên văn bản chuẩn (82.89\% so với 82.51\%), nhưng khi mất dấu thì syllable-level lại vượt ngược 3.68 điểm phần trăm (68.66\% so với 64.98\%). Nguyên nhân là văn bản không dấu khiến VnCoreNLP nhận diện sai ranh giới từ ghép, tạo đầu vào bị méo cho mô hình word-level.
+\end{enumerate}
+
+\subsection{Phân tích lỗi định tính và Attention Map}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\columnwidth]{acl_phobert_attention.png}
+\caption{Attention Map tầng cuối từ token \texttt{<s>} của PhoBERT-v2 trên bốn mẫu dự đoán sai điển hình: Sample 1--2 phản ánh nhiễu nhãn gốc hai chiều; Sample 3--4 phản ánh ranh giới mờ giữa \textit{Neutral} và \textit{Positive}.}
+\label{fig:attention}
+\end{figure}
+
+Trên tổng số 3,166 mẫu Test UIT-VSFC, mô hình tốt nhất PhoBERT-v2 Focal Loss chỉ dự đoán sai 179 mẫu (5.65\%), gồm 117 lỗi liên quan lớp \textit{Neutral}, 40 lỗi đảo cực tính với độ tin cậy trên 0.9 và 418 mẫu bị đảo nhãn trên tập no-accent.
+
+Để chẩn đoán nguyên nhân sâu hơn, chúng tôi trích xuất trọng số chú ý trung bình đa đầu từ token \texttt{<s>} ở tầng cuối của PhoBERT-v2 (lọc dấu câu thuần túy để tránh nhiễu phân bổ), minh họa tại Hình~\ref{fig:attention}. Kết quả cho thấy nhiều lỗi tưởng như câu mỉa mai thực chất là nhiễu nhãn gốc hai chiều trong UIT-VSFC: ở mẫu \#2470 (\emph{``dạy liên hệ thực tế, giảng dễ hiểu''}), mô hình tập trung đúng vào \emph{``dạy''}, \emph{``dễ''}, \emph{``hiểu''} và dự đoán \textit{Positive} (độ tin cậy 0.94) nhưng nhãn gốc lại là \textit{Negative}; ngược lại ở mẫu \#726 (\emph{``hơi bị buồn ngủ''}), trọng số dồn mạnh nhất vào \emph{``buồn ngủ''} (dự đoán \textit{Negative}, 0.93) nhưng nhãn gốc là \textit{Positive}. Hai mẫu còn lại (\emph{``nói dễ nghe''}, \emph{``giảng dạy thực tế''}) thể hiện tính chủ quan ở ranh giới giữa trung tính và khen nhẹ.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{acl_cm_comparison.png}
+\caption{Ma trận nhầm lẫn chuẩn hóa theo hàng (Recall \%) của cấu hình tốt nhất từng thế hệ trên UIT-VSFC Test: TF-IDF + LR (syllable, balanced), BiLSTM + PhoW2V (syllable) và PhoBERT-v2 (word, Focal Loss).}
+\label{fig:cm}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}p{6.95cm}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{3.25cm}}
+\toprule
+\textbf{Nhóm / Mã mẫu} & \textbf{Câu bình luận gốc} & \textbf{Nhãn thật $\rightarrow$ Dự đoán} & \textbf{Nhận xét} \\
+\midrule
+Đúng (VSFC \#8) & \emph{``có đôi lúc nói hơi nhanh làm sinh viên không theo kịp .''} & Neg $\rightarrow$ Neg (0.87) & Nắm đúng ngữ cảnh phủ định \\
+Đúng (VSFC \#27) & \emph{``cách mà cô tiếp cận với sinh viên .''} & Neu $\rightarrow$ Neu (0.88) & Câu mô tả khách quan \\
+Đúng (VSFC \#3) & \emph{``giảng bài thu hút , dí dỏm .''} & Pos $\rightarrow$ Pos (0.92) & Tín hiệu tích cực rõ nét \\
+\midrule
+Nhiễu nhãn (\#2470) & \emph{``dạy liên hệ thực tế , giảng dễ hiểu .''} & Neg $\rightarrow$ Pos (0.94) & Attention vào \emph{dạy, dễ, hiểu}; nghi ngờ nhãn gốc sai \\
+Nhiễu nhãn (\#726) & \emph{``em thấy thầy giảng hơi bị buồn ngủ .''} & Pos $\rightarrow$ Neg (0.93) & Attention vào \emph{buồn ngủ}; nghi ngờ nhãn gốc sai \\
+Ranh giới (\#931) & \emph{``nói dễ nghe .''} & Neu $\rightarrow$ Pos (0.94) & Giao thoa giữa trung tính và khen nhẹ \\
+No-accent (\#1439) & \emph{``thầy dạy nhiệt huyết .''} $\rightarrow$ \emph{``thay day nhiet huyet .''} & Pos $\rightarrow$ Neg (no-acc.) & Mất dấu gây mơ hồ nghĩa (\emph{thay/thầy, day/dạy}) \\
+ABSA (\#836) & \emph{``Sản phẩm quá tuyệt vời : pin trâu RAM cao, dung lượng nhiều...''} & Thiếu \textit{Storage}\#Pos & Bỏ sót khía cạnh hiếm \textit{Storage} (27 mẫu) \\
+\bottomrule
+\end{tabular}
+\caption{Tổng hợp một số ví dụ dự đoán đúng và các nhóm lỗi tiêu biểu của PhoBERT-v2 trên UIT-VSFC và UIT-ViSFD.}
+\label{tab:cases}
+\end{table*}
+
+Đối chiếu ma trận nhầm lẫn của ba thế hệ mô hình tại Hình~\ref{fig:cm} cho thấy PhoBERT-v2 đạt Recall cao ở cả hai lớp chính (97.1\% với \textit{Negative} và 96.4\% với \textit{Positive}), giảm mạnh lỗi đảo cực tính trực tiếp, đồng thời nâng Recall lớp \textit{Neutral} lên 51.5\% (86/167 mẫu), dù 29.9\% mẫu trung tính vẫn nghiêng về \textit{Positive}. Bảng~\ref{tab:cases} tổng hợp các ví dụ đầu ra đúng cùng năm nhóm lỗi tiêu biểu nhất trên hai bộ dữ liệu.
+
+% ==============================================================================
+% 6. CONCLUSION
+% ==============================================================================
+\section{Kết luận}
+\label{sec:conclusion}
+
+Báo cáo đã trình bày nghiên cứu thực nghiệm có hệ thống cho bài toán phân tích cảm xúc tiếng Việt từ cấp câu đến cấp khía cạnh. Trên UIT-VSFC, fine-tuning PhoBERT-base-v2 kết hợp Focal Loss (sqrt) đạt hiệu năng cao nhất với \textbf{94.35\% Accuracy} và \textbf{83.85\% Macro-F1}, vượt trội so với BiLSTM + PhoW2V (77.03\%) và TF-IDF + LR (72.84\%), đồng thời nâng Neutral-F1 thêm 22.56 điểm phần trăm. Trên UIT-ViSFD, kiến trúc Multi-task ABSA chia sẻ một encoder đạt 85.94\% AD Micro-F1 và 78.33\% Joint Micro-F1 với tốc độ inference 1.56\,ms/mẫu. Ngoài ra, các thí nghiệm ablation đã làm rõ lợi ích tăng tốc hội tụ 4--5 lần của PhoW2V trên BiLSTM, phát hiện hiện tượng đảo chiều word--syllable khi văn bản mất dấu, và nhận diện tình trạng nhiễu nhãn gốc trong dữ liệu chuẩn.
+
+Hướng phát triển tiếp theo bao gồm: (i) đánh giá multi-seed kèm kiểm định thống kê; (ii) tích hợp mô hình khôi phục dấu tự động (diacritic restoration) trước bước tách từ; và (iii) data augmentation kết hợp tinh chỉnh ngưỡng $\tau$ riêng cho các khía cạnh hiếm như \textit{Storage}.
+
+\FloatBarrier
+% ==============================================================================
+% LIMITATIONS (Bắt buộc, KHÔNG tính vào giới hạn 8 trang)
+% ==============================================================================
+\section*{Hạn chế (Limitations)}
+Nghiên cứu còn ba hạn chế cần lưu ý:
+\begin{enumerate}
+    \item \textbf{Đánh giá single-seed:} Toàn bộ cấu hình được chạy cố định với random seed bằng 42 do giới hạn tài nguyên tính toán; do đó chưa đo được phương sai hay kiểm định ý nghĩa thống kê cho các chênh lệch nhỏ ($\approx 0.1$--$0.3\%$) giữa Focal Loss và Weighted CE.
+    \item \textbf{Nhiễu nhãn trong tập dữ liệu chuẩn:} Phân tích Attention Map phát hiện nhiều mẫu gán nhãn mâu thuẫn trong UIT-VSFC, tạo trần tự nhiên lên điểm Macro-F1 đo được trên tập Test.
+    \item \textbf{Khía cạnh hiếm và từ điển teencode tĩnh:} Trên UIT-ViSFD, khía cạnh \textit{Storage} chỉ có 27 mẫu Test nên Joint F1 còn thấp (35.6\%); từ điển chuẩn hóa 62 từ teencode mang tính quy tắc tĩnh, chưa xử lý được các từ viết tắt đa nghĩa theo ngữ cảnh.
+\end{enumerate}
+
+% ==============================================================================
+% AUTHOR CONTRIBUTIONS & AI DISCLOSURE (Bắt buộc, KHÔNG tính vào 8 trang)
+% ==============================================================================
+\section*{Đóng góp của thành viên và Khai báo công cụ AI}
+
+Nhóm gồm hai thành viên thực hiện song song toàn bộ nội dung chính và phần mở rộng với mức độ đóng góp đồng đều (50\% -- 50\%):
+\begin{itemize}
+    \item \textbf{Nguyễn Cảnh Hào (MSSV: 24022319 -- 50\%):} Khảo sát dữ liệu (EDA), thiết kế và cài đặt toàn bộ pipeline tiền xử lý tiếng Việt (chuẩn hóa Unicode NFC, dấu thanh âm tiết mở, batch word segmentation bằng VnCoreNLP, từ điển teencode và tạo tập Test no-accent); thực nghiệm baseline TF-IDF + Logistic Regression; tự xây dựng mô hình BiLSTM + PhoW2V bằng PyTorch cùng 7 thí nghiệm ablation; xây dựng slide và chương trình demo tổng hợp.
+    \item \textbf{Nguyễn Sơn Duy (MSSV: 24022313 -- 50\%):} Quản trị kho GitHub và tích hợp theo dõi thực nghiệm Weights \& Biases; fine-tuning PhoBERT-base-v2 với Standard CE, Weighted CE và Focal Loss trên UIT-VSFC; thiết kế và huấn luyện kiến trúc Multi-task ABSA trên UIT-ViSFD; xây dựng hệ thống đối sánh ba thế hệ, error analysis, trích xuất Attention Map và trực quan hóa biểu đồ chuẩn ACL.
+\end{itemize}
+
+\paragraph{Khai báo sử dụng công cụ AI.}
+Trong quá trình thực hiện bài tập lớn, nhóm có sử dụng công cụ trợ lý AI để hỗ trợ tham khảo cấu trúc mã mẫu, gỡ lỗi tương thích môi trường (Windows/Java/PyTorch), định dạng tài liệu LaTeX theo chuẩn ACL và rà soát diễn đạt báo cáo. Toàn bộ việc thiết kế thực nghiệm, huấn luyện mô hình, lưu log, đối chiếu số liệu và phân tích kết quả đều do hai thành viên trực tiếp thực hiện, kiểm chứng và chịu trách nhiệm.
+
+% ==============================================================================
+% REFERENCES (acl.sty tự đặt \bibliographystyle{acl_natbib})
+% ==============================================================================
+\bibliography{custom}
+
+% ==============================================================================
+% APPENDIX (Tùy chọn, KHÔNG tính vào giới hạn 8 trang)
+% ==============================================================================
+\appendix
+\section{Chi tiết siêu tham số huấn luyện}
+\label{app:hyperparams}
+
+Bảng~\ref{tab:hyperparams} liệt kê cấu hình hyperparameter chính của bốn họ mô hình được lưu trong kho mã nguồn.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{4.9cm}}
+\toprule
+\textbf{Mô hình} & \textbf{Hyperparameter chính (\texttt{seed=42})} \\
+\midrule
+TF-IDF + LR & \texttt{ngram=(1,2)}, \texttt{min\_df=2}, \texttt{max\_df=0.95}, \texttt{max\_feat=30k}, \texttt{sublinear\_tf=True}, \texttt{lbfgs}, $C \in \{0.5, 1, 2, 5, 10\}$ \\
+BiLSTM & \texttt{embed=300}, \texttt{hidden=128$\times$2}, \texttt{layers=2}, \texttt{dropout=0.3}, \texttt{max\_len=64}, \texttt{batch=64}, AdamW (\texttt{lr=1e-3, wd=1e-4}), \texttt{clip=1.0}, 20 ep (\texttt{pat=5}) \\
+PhoBERT-VSFC & \texttt{vinai/phobert-base-v2}, \texttt{cls}, \texttt{dropout=0.2}, \texttt{max\_len=128}, \texttt{batch=32}, AdamW (\texttt{lr=2e-5, wd=0.01, warmup=0.1}), FP16, 5 ep (\texttt{pat=2}), $\gamma=2.0$ \\
+PhoBERT-ABSA & \texttt{vinai/phobert-base-v2}, \texttt{cls}, \texttt{dropout=0.2}, \texttt{max\_len=192}, \texttt{batch=16}, AdamW (\texttt{lr=2e-5, warmup=0.1}), \texttt{max\_pos\_w=5.0}, $\tau=0.5$, 6 ep \\
+\bottomrule
+\end{tabular}
+\caption{Tổng hợp hyperparameter huấn luyện các mô hình.}
+\label{tab:hyperparams}
+\end{table}
+
+\section{Kết quả chi tiết từng khía cạnh ABSA}
+\label{app:absa_detail}
+
+Bảng~\ref{tab:absa_per_aspect} cung cấp điểm F1 chi tiết trên 11 khía cạnh của tập Test UIT-ViSFD (2,224 mẫu) giữa hai biến thể Word và Teencode + Word.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lccccc}
+\toprule
+\multirow{2}{*}{\textbf{Khía cạnh}} & \multirow{2}{*}{\textbf{Support}} & \multicolumn{2}{c}{\textbf{Word}} & \multicolumn{2}{c}{\textbf{Teencode + Word}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & & AD & Joint & AD & Joint \\
+\midrule
+Screen & 269 & 82.47 & 75.13 & 82.20 & 74.54 \\
+Camera & 588 & 95.57 & 84.92 & \textbf{95.88} & \textbf{85.17} \\
+Features & 711 & 88.03 & 79.37 & 87.92 & 79.23 \\
+Battery & 1,014 & \textbf{95.33} & 83.66 & 95.27 & \textbf{83.70} \\
+Performance & 1,172 & 87.91 & 78.55 & 87.18 & 77.57 \\
+Storage & 27 & 62.22 & 35.56 & 60.87 & \textbf{39.13} \\
+Design & 398 & 88.97 & 81.86 & 88.81 & 81.43 \\
+Price & 569 & 93.22 & 78.66 & 93.21 & 78.46 \\
+General & 1,381 & 83.18 & 79.99 & 83.11 & 79.65 \\
+Ser\&Acc & 593 & 85.53 & 80.95 & 84.83 & 80.62 \\
+Others & 513 & 55.91 & 55.91 & 55.20 & 55.20 \\
+\bottomrule
+\end{tabular}
+\caption{Chi tiết Aspect Detection F1 và Joint F1 (\%) theo 11 khía cạnh trên tập Test UIT-ViSFD.}
+\label{tab:absa_per_aspect}
+\end{table}
+
+\section{Phân bố dữ liệu và Đường cong hội tụ}
+\label{app:curves}
+
+Hình~\ref{fig:eda_dist} minh họa phân bố mất cân bằng nhãn trên UIT-VSFC, và Hình~\ref{fig:lcs} so sánh learning curve của ba mô hình học sâu chính.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth]{eda_vsfc_class_dist.png}
+\caption{Phân bố ba lớp cảm xúc trên Train/Val/Test của UIT-VSFC cho thấy lớp \textit{Neutral} chỉ chiếm 4.0\%--5.3\%.}
+\label{fig:eda_dist}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{lc_bilstm_syllable_phow2v.png}
+    \caption{BiLSTM + PhoW2V (syllable, best epoch: 6).}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{lc_phobert_uit_vsfc_word_focal_sqrt_s42.png}
+    \caption{PhoBERT-v2 (word, Focal Loss, best epoch: 4).}
+\end{subfigure}
+\vspace{0.35cm}
+\begin{subfigure}[b]{0.68\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{lc_absa_phobert_uit_visfd_word_s42.png}
+    \caption{PhoBERT Multi-task ABSA (word, 6 epoch trên UIT-ViSFD).}
+\end{subfigure}
+\caption{Learning curve (Loss và Validation Macro-F1) của ba mô hình học sâu chính.}
+\label{fig:lcs}
+\end{figure*}
+
+\end{document}
